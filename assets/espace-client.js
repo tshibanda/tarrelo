@@ -117,6 +117,21 @@
   function trend(a, b) { if (!b) return a ? '<span class="up">nouveau</span>' : ''; var p = Math.round((a - b) * 100 / b); return '<span class="' + (p >= 0 ? 'up' : 'down') + '">' + (p >= 0 ? '+' : '') + p + ' %</span> vs 30 j précédents'; }
   function vide(t, s) { return '<div class="vide"><strong>' + t + '</strong>' + (s || '') + '</div>'; }
   function noCalls() { return D.client.assistant_branche ? vide('Aucun appel pour le moment', 'Dès que votre assistant décrochera, chaque appel apparaîtra ici avec son résumé.') : vide('Votre assistant n’est pas encore branché', 'Terminez la <a href="#assistant">mise en route</a> (renvoi d’appel compris) : vos appels apparaîtront ici dès le premier. Une question ? Appelez le 09 78 46 63 69.'); }
+  function parrainCard() {
+    setTimeout(fillParrain, 0);
+    return '<div class="card"><h2>Parrainez un confrère</h2><p style="margin:0 0 12px">Pour chaque artisan qui s’abonne grâce à votre lien, <strong>votre mois suivant est offert</strong>. Votre filleul profite comme vous des 14 jours d’essai.</p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="parrain-lien" readonly value="Préparation du lien…" aria-label="Votre lien de parrainage" style="flex:1;min-width:220px;font:600 14px inherit;padding:10px 12px;border:1px solid #E8DFD3;border-radius:10px;background:#FFF8F1"><button class="b sm" data-act="parrainCopier">Copier le lien</button><a class="b ghost sm" id="parrain-sms" href="#">Envoyer par SMS</a><a class="b ghost sm" id="parrain-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></div></div>';
+  }
+  function fillParrain() {
+    var el = document.getElementById('parrain-lien'); if (!el || !(D.client || {}).email || !window.crypto || !crypto.subtle) return;
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(D.client.email).trim().toLowerCase())).then(function (b) {
+      var h = Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').slice(0, 10);
+      var url = 'https://tarrelo.com/?parrain=' + h + '&utm_source=parrainage&utm_medium=referral';
+      var e2 = document.getElementById('parrain-lien'); if (!e2) return; e2.value = url;
+      var txt = 'Je te conseille Tarrelo : un assistant qui décroche quand tu es sur un chantier, prend les RDV et t’envoie un récap par SMS. 14 jours gratuits : ' + url;
+      var sm = document.getElementById('parrain-sms'); if (sm) sm.href = 'sms:?&body=' + encodeURIComponent(txt);
+      var wa = document.getElementById('parrain-wa'); if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+    });
+  }
   function upsellBanner() { return premium() || D.plan === 'aucun' ? '' : '<div class="banner"><p>Passez en <strong>Premium</strong> : réécoutez chaque appel, lisez les transcriptions, suivez vos dossiers clients et recevez les récaps par e-mail.</p><button class="b" data-act="upgrade">Découvrir Premium</button></div>'; }
 
   function paneTdb() {
@@ -135,7 +150,7 @@
       + upsellBanner()
       + '<div class="grid">' + kpi(nb(a30.length), 'Appels décrochés', '30 derniers jours · ' + trend(a30.length, p30.length), true) + kpi(nb(rap.length), 'À rappeler', rap.length ? 'Clients qui attendent un retour' : 'Rien en attente') + kpi(nb(rdv), 'Demandes de RDV', '30 derniers jours') + kpi(nb(urg), 'Urgences', '30 derniers jours') + kpi(nb(hors), 'Hors heures ouvrées', 'Soir, nuit et week-end') + kpi(dur(moy), 'Durée moyenne', 'par appel') + '</div>'
       + '<div class="two"><div class="card"><h2>Appels par jour <span class="m">30 derniers jours</span></h2>' + chart(ap) + '</div>' + st + '</div>'
-      + '<div class="card"><h2>À traiter <a href="#appels" data-go="appels">Tout voir →</a></h2>' + list + '</div></section>';
+      + '<div class="card"><h2>À traiter <a href="#appels" data-go="appels">Tout voir →</a></h2>' + list + '</div>' + parrainCard() + '</section>';
   }
   function chart(ap) {
     var days = []; for (var i = 29; i >= 0; i--) { var x = new Date(Date.now() - i * 864e5); days.push({ k: x.toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' }), l: x, n: 0, u: 0 }); }
@@ -491,6 +506,7 @@
     reprendre: function (el) { if (el) el.disabled = true; abo('reprendre', function (e) { if (e) toast(e, true); }); },
     portail: function (el) { if (el) { el.disabled = true; el.textContent = 'Ouverture…'; } abo('portail', function (e) { if (e) toast(e, true); if (el) { el.disabled = false; el.textContent = 'Moyen de paiement'; } }); },
     mdp: function (el) { if (DEMO) { toast('Aperçu : aucun e-mail envoyé.'); return; } el.disabled = true; post('compte/oubli', { email: D.client.email }).catch(function () {}).then(function () { toast('Un lien pour choisir un nouveau mot de passe vient d’être envoyé à ' + D.client.email + '.'); el.disabled = false; }); },
+    parrainCopier: function () { var el = document.getElementById('parrain-lien'); if (!el || el.value.indexOf('http') !== 0) return; el.select(); try { navigator.clipboard.writeText(el.value).then(function () { toast('Lien copié.'); }, function () { document.execCommand('copy'); toast('Lien copié.'); }); } catch (e) { document.execCommand('copy'); toast('Lien copié.'); } },
     csv: function () {
       var rows = [['Date', 'Appelant', 'Numéro', 'Motif', 'Urgent', 'Rendez-vous', 'Durée (s)', 'Statut', 'Résumé']].concat((D.appels || []).map(function (x) { return [fdt(x.quand), x.nom, x.appelant, (MOTIFS[x.motif] || MOTIFS.autre)[0], x.urgent ? 'oui' : 'non', x.rdv, x.duree_s, STATUTS[x.statut] || x.statut, x.resume]; }));
       var csv = '﻿' + rows.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
