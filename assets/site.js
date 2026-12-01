@@ -1,3 +1,11 @@
+/* Parrainage : mémorise le code ?parrain= et l'ajoute aux liens de paiement Stripe */
+(function () {
+  var c = null;
+  try { var q = new URLSearchParams(location.search).get('parrain'); if (q && /^[a-f0-9]{10}$/.test(q)) localStorage.setItem('tl_parrain', JSON.stringify({ c: q, t: Date.now() })); var s = JSON.parse(localStorage.getItem('tl_parrain') || 'null'); if (s && Date.now() - s.t < 90 * 864e5) c = s.c; } catch (e) {}
+  if (!c) return;
+  document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function (a) { try { var u = new URL(a.href); u.searchParams.set('client_reference_id', 'p_' + c); a.href = u.toString(); } catch (e) {} });
+})();
+
 /* Tarrelo — navigation : menu Métiers, menu mobile, page active */
 (function () {
   var hd = document.querySelector('.site-hd');
@@ -124,12 +132,4 @@
   document.querySelectorAll('main .pc').forEach(function (el) { if (els.indexOf(el) < 0) els.push(el); });
   var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   els.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return; el.classList.add('rv'); io.observe(el); });
-})();
-
-/* Parrainage : mémorise le code ?parrain= et l'ajoute aux liens de paiement Stripe */
-(function () {
-  var c = null;
-  try { var q = new URLSearchParams(location.search).get('parrain'); if (q && /^[a-f0-9]{10}$/.test(q)) localStorage.setItem('tl_parrain', JSON.stringify({ c: q, t: Date.now() })); var s = JSON.parse(localStorage.getItem('tl_parrain') || 'null'); if (s && Date.now() - s.t < 90 * 864e5) c = s.c; } catch (e) {}
-  if (!c) return;
-  document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function (a) { try { var u = new URL(a.href); u.searchParams.set('client_reference_id', 'p_' + c); a.href = u.toString(); } catch (e) {} });
 })();
