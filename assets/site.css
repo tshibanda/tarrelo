@@ -155,3 +155,11 @@ body::before{content:"";position:fixed;inset:-25vmax;z-index:-1;pointer-events:n
 
 :focus-visible{outline:3px solid rgba(255,107,74,.55);outline-offset:3px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* En-tête : espacement et boutons sur une seule ligne (6 déc. 2026) */
+.site-hd .navlinks{gap:30px}
+.site-hd .nl,.site-hd .navdd-btn{white-space:nowrap}
+.site-hd .navlinks .hd-tel{margin-left:6px}
+.site-hd .navlinks .btn{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;line-height:1;min-height:46px!important;padding:0 22px!important;border-radius:12px;font-weight:700}
+.site-hd .navlinks .btn+.btn{margin-left:-14px}
+@media (max-width:1320px){.site-hd .navlinks{gap:22px}.site-hd .navlinks .btn{padding:0 18px!important}}
+@media (max-width:1180px){.site-hd .navlinks .hd-tel{display:none!important}}
