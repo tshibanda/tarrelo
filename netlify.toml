@@ -15,6 +15,13 @@
   force = true
 
 
+# Pages personnelles prospects (servies par n8n)
+[[redirects]]
+  from = "/p/*"
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/p?k=:splat"
+  status = 200
+  force = true
+
 # Outils internes : jamais servis
 [[redirects]]
   from = "/_outils/*"
