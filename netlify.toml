@@ -22,6 +22,13 @@
   status = 200
   force = true
 
+# Extrait audio personnalisé (servi par n8n)
+[[redirects]]
+  from = "/a/*"
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/a?k=:splat"
+  status = 200
+  force = true
+
 # Outils internes : jamais servis
 [[redirects]]
   from = "/_outils/*"
