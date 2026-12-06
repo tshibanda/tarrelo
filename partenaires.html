@@ -202,6 +202,7 @@ html{scroll-behavior:smooth}</style>
 <a href="/demo" class="btn" style="border: 1.5px solid #14213D; color: #14213D">Démo</a>
 </div>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/sortie.js?v=1" defer></script>
 <script>(function(){var f=document.getElementById('pf'),m=document.getElementById('pf-msg');f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');var d={structure:f.structure.value.trim(),type:f.type.value,nom:f.nom.value.trim(),email:f.email.value.trim(),telephone:f.telephone.value.trim(),consent:f.consent.checked,'site-web':f['site-web'].value};b.disabled=true;m.textContent='Envoi…';fetch('https://tarrelo.app.n8n.cloud/webhook/tarrelo/partenaires/inscription',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json();}).then(function(j){if(j.ok){m.innerHTML='✅ Bienvenue ! Votre lien : <strong>'+j.lien.replace(/</g,'')+'</strong><br>Il vous a aussi été envoyé par e-mail.';f.reset();}else{m.textContent='Vérifiez l’e-mail, le nom de la structure et la case d’accord, puis réessayez.';b.disabled=false;}}).catch(function(){m.textContent='Erreur réseau, réessayez dans un instant.';b.disabled=false;});});})();</script>
 </body>
 </html>

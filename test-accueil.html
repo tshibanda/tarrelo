@@ -190,6 +190,7 @@ html{scroll-behavior:smooth}</style>
 <a href="/demo" class="btn" style="border: 1.5px solid #14213D; color: #14213D">Démo</a>
 </div>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/sortie.js?v=1" defer></script>
 <script>(function(){var T=["Ne laissez plus un appel sonner dans le vide : au minimum, un répondeur avec vos horaires et un moyen de vous joindre en urgence.", "Rappelez dans l'heure : passé ce délai, la plupart des clients ont déjà contacté quelqu'un d'autre.", "Proposez une prise de rendez-vous en dehors de vos horaires : c'est le soir que beaucoup de particuliers appellent.", "Réécrivez votre message d'accueil : nom, horaires, délai de rappel. Voir nos <a href=\"/ressources/message-accueil-telephonique\">exemples</a>.", "Comptez vos appels manqués une semaine dans votre journal d'appels : c'est le point de départ.", "Mettez les réponses aux questions répétitives (horaires, zone, tarifs) sur votre fiche Google et votre répondeur.", "Bloquez les interruptions pendant vos rendez-vous : un renvoi d'appel sur non-réponse suffit.", "Chiffrez ce que les appels perdus vous coûtent avec le <a href=\"/calculateur\">calculateur</a>."];
 var f=document.getElementById('quiz');f.addEventListener('submit',function(e){e.preventDefault();var tot=0,low=[];
 for(var i=0;i<8;i++){var v=+f.querySelector('input[name=q'+i+']:checked').value;tot+=v;low.push([v,i]);}
