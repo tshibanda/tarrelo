@@ -251,9 +251,10 @@ p.append('company',d.get('entreprise')||'');p.append('first_name',d.get('prenom'
 var nf=new URLSearchParams();d.forEach(function(v,k){nf.append(k,v);});
 fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:nf.toString()}).catch(function(){});
 fetch('https://tarrelo.app.n8n.cloud/webhook/tarrelo/demo',{method:'POST',body:p}).then(function(r){return r.json().catch(function(){return {ok:r.ok};});}).then(function(j){
-if(j&&j.ok){var ap=!!d.get('appel');f.querySelectorAll('input,select,button').forEach(function(x){x.disabled=true;});btn.textContent='Démo en préparation';show(ap?'C\'est parti ! Votre assistant est prêt dans quelques minutes et il vous appelle sur votre mobile. Vous recevrez aussi son numéro par SMS et par e-mail.':'C\'est parti ! Votre assistant est prêt dans quelques minutes : vous recevrez son numéro par SMS et par e-mail.',true);}
+if(j&&j.ok){var ap=!!d.get('appel');f.querySelectorAll('input,select,button').forEach(function(x){x.disabled=true;});btn.textContent='Démo en préparation';show(ap?'C\'est parti ! Votre assistant se prépare et il vous appellera sur votre mobile dès qu\'il est prêt.':'C\'est parti ! Votre assistant se prépare.',true);if(window.tarreloDemoLive)window.tarreloDemoLive(d.get('telephone')||'',d.get('email')||'',d.get('entreprise')||'');}
 else{btn.disabled=false;btn.textContent='Préparer ma démo';show('Vérifiez vos informations (mobile en 06 ou 07, e-mail, case cochée), puis réessayez.',false);}
 }).catch(function(){btn.disabled=false;btn.textContent='Préparer ma démo';show('Le service est momentanément indisponible. Écrivez-nous à contact@tarrelo.com.',false);});});})();
 </script>
+<script src="/assets/demo-instantanee.js?v=1" defer></script>
 </body>
 </html>
