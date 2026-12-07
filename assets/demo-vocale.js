@@ -73,15 +73,39 @@
     });
     try { if (window.plausible) window.plausible('demo-live', { props: { metier: k } }); } catch (e) {}
   }
+  var actif = defaut, lance = false;
+  function styler() {
+    [].forEach.call(chips.children, function (b) {
+      var on = b.dataset.k === actif;
+      b.style.background = on ? '#FF6B4A' : 'transparent';
+      b.style.color = on ? '#14213D' : '#FFF8F1';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function bouton() {
+    zone.innerHTML = '';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = '🎙️ Parler à l’assistant';
+    b.setAttribute('style', 'font:inherit;font-weight:800;font-size:17px;padding:16px 26px;border-radius:999px;border:0;cursor:pointer;background:linear-gradient(135deg,#FF8A6B,#FF6B4A 48%,#F2553A);color:#14213D;box-shadow:0 14px 30px -12px rgba(242,85,58,.8)');
+    b.addEventListener('click', function () {
+      lance = true;
+      if (!document.querySelector('script[src*="convai-widget-embed"]')) {
+        var sc = document.createElement('script');
+        sc.src = 'https://unpkg.com/@elevenlabs/convai-widget-embed'; sc.async = true; sc.type = 'text/javascript';
+        document.body.appendChild(sc);
+      }
+      monter(actif);
+    });
+    zone.appendChild(b);
+  }
   liste.forEach(function (k) {
     var b = document.createElement('button');
     b.type = 'button'; b.dataset.k = k; b.textContent = M[k][0];
     b.setAttribute('style', 'font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;border:1.5px solid #FF6B4A;cursor:pointer');
-    b.addEventListener('click', function () { monter(k); });
+    b.addEventListener('click', function () { actif = k; styler(); if (lance) monter(k); });
     chips.appendChild(b);
   });
-  var sc = document.createElement('script');
-  sc.src = 'https://unpkg.com/@elevenlabs/convai-widget-embed'; sc.async = true; sc.type = 'text/javascript';
-  document.body.appendChild(sc);
-  monter(defaut);
+  styler();
+  bouton();
 })();
