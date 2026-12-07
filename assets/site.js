@@ -186,3 +186,17 @@
     setInterval(function () { c[k].classList.remove('on'); k = (k + 1) % c.length; c[k].classList.add('on'); }, 1800);
   });
 })();
+
+/* Espace client : dernier mot des titres de page en dégradé */
+(function () {
+  if (!/espace-client/.test(location.pathname) || !('MutationObserver' in window)) return;
+  function fx() {
+    document.querySelectorAll('#ec-app .top h1').forEach(function (h) {
+      if (h.querySelector('.grad') || h.children.length) return;
+      var m = h.textContent.trim().match(/^(.*\s)([A-Za-zÀ-ÿ'’-]+)(\s*[^A-Za-zÀ-ÿ]*)$/); if (!m) return;
+      h.textContent = m[1]; var s = document.createElement('span'); s.className = 'grad'; s.textContent = m[2]; h.appendChild(s);
+      if (m[3]) h.appendChild(document.createTextNode(m[3]));
+    });
+  }
+  new MutationObserver(fx).observe(document.body, { childList: true, subtree: true }); fx();
+})();

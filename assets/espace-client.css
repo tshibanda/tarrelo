@@ -268,3 +268,34 @@ body.ec-lock { overflow: hidden; }
   #ec-app .main { padding-top: 34px; }
 }
 #ec-app .main { background-image: radial-gradient(1200px 400px at 100% -10%, rgba(255,107,74,.08), transparent 60%); }
+
+/* ===== Refonte UX 2026-12 (même langage que le site) : verre, pilules, titres bicolores, mise au point ===== */
+body.ec-on{background:#FFF8F1}
+#ec-app .main{background-image:none}
+#ec-app aside{background:radial-gradient(120% 40% at 0% 0%,rgba(255,107,74,.22),transparent 60%),radial-gradient(90% 30% at 100% 100%,rgba(42,157,143,.18),transparent 60%),#14213D}
+#ec-app aside a.nav{border-radius:999px;transition:background .25s,color .25s,transform .25s}
+#ec-app aside a.nav:hover{transform:translateX(3px)}
+#ec-app aside a.nav.on{background:linear-gradient(135deg,#FF8A6B,#FF6B4A 50%,#F2553A);box-shadow:0 10px 24px -12px rgba(242,85,58,.85)}
+#ec-app aside .who{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:16px}
+#ec-app .top h1{font-size:34px;letter-spacing:-1.1px;line-height:1.1;color:#14213D}
+#ec-app .top h1 .grad{background:linear-gradient(100deg,#F2553A,#FF6B4A 40%,#FF9A7F);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#ec-app .card,#ec-app .k,#ec-app .pc2,#ec-app .plan,#ec-app .stp{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border:1px solid rgba(232,223,211,.7);border-radius:22px;box-shadow:0 1px 2px rgba(20,33,61,.04),0 26px 54px -34px rgba(20,33,61,.38);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+#ec-app .card:hover,#ec-app .k:hover{transform:translateY(-3px);box-shadow:0 2px 6px rgba(20,33,61,.05),0 34px 64px -32px rgba(20,33,61,.45)}
+#ec-app .k.hi{background:linear-gradient(135deg,rgba(255,233,226,.95),rgba(255,255,255,.85));border-color:rgba(255,107,74,.35)}
+#ec-app .b,#ec-app button.b{border-radius:999px;padding:10px 18px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+#ec-app .b:not(.dark):not(.ghost):not(.danger):not(.on){background:linear-gradient(135deg,#FF8A6B,#FF6B4A 50%,#F2553A);box-shadow:0 10px 22px -12px rgba(242,85,58,.8)}
+#ec-app .b:hover{transform:translateY(-2px)}
+#ec-app .fld input,#ec-app .fld select,#ec-app .fld textarea{border-radius:14px}
+#ec-app .banner,#ec-app .info,#ec-app .warn{border-radius:18px}
+#ec-app .modal .mb,#ec-app .modal>div{border-radius:24px}
+#ec-app section.pane.on{animation:ecfocus .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes ecfocus{from{opacity:0;filter:blur(8px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+#ec-app section.pane.on .card,#ec-app section.pane.on .k{animation:ecfocus .6s cubic-bezier(.2,.8,.2,1) both}
+#ec-app section.pane.on .card:nth-child(2),#ec-app section.pane.on .k:nth-child(2){animation-delay:.06s}
+#ec-app section.pane.on .card:nth-child(3),#ec-app section.pane.on .k:nth-child(3){animation-delay:.12s}
+#ec-app section.pane.on .card:nth-child(4),#ec-app section.pane.on .k:nth-child(4){animation-delay:.18s}
+#ec-app section.pane.on .card:nth-child(n+5),#ec-app section.pane.on .k:nth-child(n+5){animation-delay:.24s}
+#ec-app .bnav{background:rgba(255,248,241,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#ec-app .bnav .nav.on{border-radius:999px}
+@media (max-width:900px){#ec-app .top h1{font-size:26px}}
+@media (prefers-reduced-motion:reduce){#ec-app section.pane.on,#ec-app section.pane.on .card,#ec-app section.pane.on .k{animation:none}}
