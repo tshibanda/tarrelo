@@ -133,3 +133,56 @@
   var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   els.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return; el.classList.add('rv'); io.observe(el); });
 })();
+
+/* Refonte UX 2026-12 : titres bicolores, pastille rotative, histoire du téléphone, réseau d'appels */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Titres : la seconde phrase (après « . », « : » ou « ? ») passe en dégradé corail
+  document.querySelectorAll('.h2x, .h1x').forEach(function (h) {
+    if (h.querySelector('.grad') || h.children.length) return;
+    var t = h.textContent; var m = t.match(/^(.+?[.:?!])\s+(\S.*)$/);
+    if (!m || m[2].length < 4) return;
+    h.textContent = m[1] + ' ';
+    var s = document.createElement('span'); s.className = 'grad'; s.textContent = m[2]; h.appendChild(s);
+  });
+  // Grilles : apparition en cascade
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    document.querySelectorAll('main .g3, main .g4, main .g2').forEach(function (g) {
+      Array.prototype.forEach.call(g.children, function (c, j) {
+        if (c.getBoundingClientRect().top < innerHeight * 0.92) return;
+        c.style.setProperty('--d', (j * 0.09) + 's'); c.classList.add('rv'); io.observe(c);
+      });
+    });
+  }
+  // Pastille rotative
+  document.querySelectorAll('.rot-pill').forEach(function (p) {
+    var it = p.querySelectorAll('span'); if (!it.length) return; var k = 0; it[0].classList.add('on');
+    if (reduce || it.length < 2) return;
+    setInterval(function () {
+      it[k].classList.remove('on'); it[k].classList.add('out');
+      var prev = it[k]; setTimeout(function () { prev.classList.remove('out'); }, 600);
+      k = (k + 1) % it.length; it[k].classList.add('on');
+    }, 2600);
+  });
+  // Téléphone du héros : défilement automatique des métiers avec barre de progression
+  var chips = document.querySelectorAll('#top [data-metier]'), story = document.querySelector('.story');
+  if (chips.length && story) {
+    var cap = document.querySelector('.story-cap'), bars = story.querySelectorAll('b'), i = 0, timer = null, T = 6000;
+    var CAP = { plombier: 'Plombier : une fuite le soir, le rendez-vous est déjà pris.', garage: 'Garage : la question « ma voiture est prête ? » réglée sans vous.', cabinet: 'Cabinet : le créneau annulé est libéré dans l’agenda.', immobilier: 'Agence : la visite du samedi est calée pendant que vous faites visiter.' };
+    function show(n, auto) {
+      i = n; bars.forEach(function (b, j) { b.className = j < n ? 'done' : ''; });
+      if (auto && !reduce) { void bars[n].offsetWidth; bars[n].style.setProperty('--t', T + 'ms'); bars[n].className = 'run'; } else bars[n].className = 'done';
+      if (cap) cap.textContent = CAP[chips[n].dataset.metier] || '';
+    }
+    function next() { var n = (i + 1) % chips.length; chips[n].click(); show(n, true); }
+    chips.forEach(function (c, j) { c.addEventListener('click', function (e) { if (e.isTrusted) { clearInterval(timer); timer = null; show(j, false); } }); });
+    show(0, true); if (!reduce) timer = setInterval(next, T);
+  }
+  // Réseau : les appels s'allument l'un après l'autre
+  document.querySelectorAll('.net').forEach(function (n) {
+    var c = n.querySelectorAll('.nc'); if (!c.length) return; var k = 0; c[0].classList.add('on');
+    if (reduce) { c.forEach(function (x) { x.classList.add('on'); }); return; }
+    setInterval(function () { c[k].classList.remove('on'); k = (k + 1) % c.length; c[k].classList.add('on'); }, 1800);
+  });
+})();

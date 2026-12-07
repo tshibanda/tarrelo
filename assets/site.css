@@ -163,3 +163,74 @@ body::before{content:"";position:fixed;inset:-25vmax;z-index:-1;pointer-events:n
 .site-hd .navlinks .btn+.btn{margin-left:-14px}
 @media (max-width:1320px){.site-hd .navlinks{gap:22px}.site-hd .navlinks .btn{padding:0 18px!important}}
 @media (max-width:1180px){.site-hd .navlinks .hd-tel{display:none!important}}
+
+/* ================= Refonte UX 2026-12 : titres bicolores, flou d'apparition, verre, sections aérées ================= */
+:root{--navy:#14213D;--coral:#FF6B4A;--peach:#FF9A7F;--teal:#2A9D8F;--cream:#FFF8F1}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(46vmax 36vmax at 100% 0%,rgba(255,154,127,.20),transparent 65%),
+             radial-gradient(40vmax 34vmax at 0% 100%,rgba(42,157,143,.10),transparent 62%),
+             radial-gradient(30vmax 26vmax at 50% 60%,rgba(255,107,74,.06),transparent 60%)}
+/* Titres : seconde partie en dégradé corail */
+.grad{background:linear-gradient(100deg,#F2553A 0%,#FF6B4A 38%,#FF9A7F 78%,#FFB79F 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#FF6B4A}
+[style*="#FFF8F1"] .grad,.on-dark .grad{background:linear-gradient(100deg,#FF8A6B,#FFC2AE);-webkit-background-clip:text;background-clip:text}
+.h2x .grad,.h1x .grad{display:inline}
+@media (min-width:901px){
+  main .h2x{font-size:52px!important;line-height:1.06!important;letter-spacing:-1.8px!important}
+  #top .h1x{font-size:66px!important;line-height:1.02!important;letter-spacing:-2.4px!important}
+  main>section:not(#top):not(.trust-strip){padding-top:128px!important;padding-bottom:128px!important}
+}
+/* Sections : plus de bandes blanches, le fond lumineux continue */
+main>section[style*="background: #FFFFFF"]{background:transparent!important;border:0!important}
+/* Encarts en verre */
+main [style*="background: #FFFFFF"][style*="border-radius"],main .card,main .tbl-wrap{background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 1px 2px rgba(20,33,61,.04),0 28px 60px -34px rgba(20,33,61,.35)}
+main [style*="background: #FFFFFF"][style*="border-radius: 16px"],main .card{border-radius:24px!important}
+/* Section sombre : panneau arrondi en retrait */
+#calcul{margin:0 16px;border-radius:36px;overflow:hidden;position:relative;isolation:isolate}
+#calcul::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 60% at 85% 0%,rgba(255,107,74,.28),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(42,157,143,.22),transparent 70%)}
+/* Sur-titres en pastille */
+.eyebrow,main p[style*="color: #B83A1E"][style*="font-weight: 600"]{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(232,223,211,.9);box-shadow:0 6px 16px -10px rgba(20,33,61,.25);font-size:13px!important;letter-spacing:.02em}
+main [style*="text-align: center"]>.eyebrow,main [style*="text-align: center"]>p[style*="color: #B83A1E"]{align-self:center}
+/* Boutons en pilule */
+.btn{border-radius:999px!important}
+.site-hd .navlinks .btn{border-radius:999px!important}
+/* Apparition avec flou (style « mise au point ») */
+.rv{opacity:0;filter:blur(12px);transform:translateY(26px) scale(.985);transition:opacity .9s ease,filter .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;filter:none;transform:none}
+/* Pastille qui fait défiler les atouts */
+.rot{display:inline-flex;align-items:center;gap:10px;font-size:17px;color:#4A5568;font-weight:500;flex-wrap:wrap}
+.rot-pill{position:relative;display:inline-grid;align-items:center;height:40px;padding:0 16px 0 12px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid rgba(255,107,74,.35);box-shadow:0 10px 24px -14px rgba(242,85,58,.6);font-weight:700;color:#14213D;overflow:hidden;min-width:250px}
+.rot-pill span{grid-area:1/1;display:flex;align-items:center;gap:8px;white-space:nowrap;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s,filter .55s;transform:translateY(110%);opacity:0;filter:blur(6px)}
+.rot-pill span.on{transform:none;opacity:1;filter:none}.rot-pill span.out{transform:translateY(-110%);opacity:0;filter:blur(6px)}
+.rot-pill i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#FF8A6B,#F2553A);display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
+/* Histoire du téléphone : barre de progression par métier */
+.story{display:flex;gap:6px;margin-top:16px;max-width:360px;margin-left:auto;margin-right:auto}
+.story b{flex:1;height:4px;border-radius:4px;background:rgba(20,33,61,.12);overflow:hidden;position:relative}
+.story b::after{content:"";position:absolute;inset:0;width:0;background:linear-gradient(90deg,#FF6B4A,#FF9A7F)}
+.story b.done::after{width:100%}.story b.run::after{animation:storyfill var(--t,6s) linear forwards}
+@keyframes storyfill{to{width:100%}}
+.story-cap{text-align:center;font-size:14px;color:#4A5568;margin-top:10px;font-weight:500}
+/* Réseau d'appels */
+.net{position:relative;height:520px}
+.net>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.net .ln{fill:none;stroke:rgba(255,107,74,.55);stroke-width:2;stroke-dasharray:4 8;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.orb{position:absolute;left:4%;top:50%;width:230px;height:230px;transform:translateY(-50%);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0 6%,transparent 7%),radial-gradient(circle at 50% 50%,rgba(255,154,127,.95),rgba(255,107,74,.75) 45%,rgba(242,85,58,.35) 70%,transparent 72%);
+  box-shadow:0 30px 80px -20px rgba(242,85,58,.55);animation:orb 6s ease-in-out infinite}
+.orb::before,.orb::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1.5px dashed rgba(255,107,74,.35);animation:spin 30s linear infinite}
+.orb::after{inset:-40px;border-style:dotted;border-color:rgba(20,33,61,.15);animation-duration:50s;animation-direction:reverse}
+@keyframes orb{50%{transform:translateY(-50%) scale(1.05)}}@keyframes spin{to{transform:rotate(360deg)}}
+.orb-lb{position:absolute;left:calc(4% + 115px);top:calc(50% + 140px);transform:translateX(-50%);background:#14213D;color:#FFF8F1;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;white-space:nowrap}
+.nc{position:absolute;right:0;width:min(330px,56%);display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.95);box-shadow:0 22px 44px -26px rgba(20,33,61,.4);opacity:.45;filter:blur(1.5px);transform:scale(.97);transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.nc.on{opacity:1;filter:none;transform:scale(1.02);border-color:rgba(255,107,74,.45)}
+.nc .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#FFE9E2;color:#B83A1E}
+.nc strong{display:block;font-size:15px;color:#14213D}.nc small{display:flex;align-items:center;gap:6px;font-size:13px;color:#4A5568;margin-top:2px}
+.nc small em{font-style:normal;font-weight:700;color:#2A9D8F}
+@media (max-width:900px){.net{height:470px}.orb{width:150px;height:150px;left:0}.orb-lb{left:75px;top:calc(50% + 96px)}.nc{width:62%;padding:10px 12px}.nc strong{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.rv{filter:none}.rot-pill span{transition:none}}
+
+@media (max-width:1460px){.site-hd .navlinks .hd-tel{display:none!important}.site-hd .navlinks{gap:20px}}
+@media (max-width:1240px){.site-hd .navlinks a[href="/calculateur"].nl{display:none}}
+main [style*="background: #FFFFFF"][style*="border-radius"],main .card{background:rgba(255,255,255,.86)!important;border-color:rgba(232,223,211,.75)!important}
+#fonctionnement .g4>div{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(232,223,211,.75);border-radius:24px;padding:26px 24px 28px;box-shadow:0 28px 60px -36px rgba(20,33,61,.4);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+#fonctionnement .g4>div:hover{transform:translateY(-6px);box-shadow:0 36px 70px -34px rgba(20,33,61,.5)}
