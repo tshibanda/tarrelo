@@ -25,6 +25,7 @@ export default async (req, context) => {
   const hm = now.toISOString().slice(11, 16);
   const store = getStore({ name: 'stats', consistency: 'strong' });
   const key = 'd/' + day;
+  try { const vieux = new Date(now.getTime() - 25 * 30.5 * 864e5).toISOString().slice(0, 10); await store.delete('d/' + vieux); } catch (e) {} // conservation 25 mois maximum
   const s = (await store.get(key, { type: 'json' })) || { v: 0, u: [], p: {}, r: {}, dev: {}, src: {}, c: {}, e: {}, h: {}, ep: {} };
   ['vi', 'rg', 'os', 'nav', 'ent', 'j'].forEach((k) => { if (!s[k]) s[k] = {}; });
   const g = context.geo || {};
