@@ -29,6 +29,20 @@
   status = 200
   force = true
 
+# Suivi des e-mails (ouvertures et clics) sous le domaine tarrelo.com
+[[redirects]]
+  from = "/t"
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/t"
+  status = 200
+  force = true
+
+# Désinscription des e-mails sous le domaine tarrelo.com
+[[redirects]]
+  from = "/desinscription"
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/newsletter/desinscription"
+  status = 200
+  force = true
+
 # Outils internes : jamais servis
 [[redirects]]
   from = "/_outils/*"
