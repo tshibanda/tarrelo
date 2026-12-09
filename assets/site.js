@@ -200,3 +200,20 @@
   }
   new MutationObserver(fx).observe(document.body, { childList: true, subtree: true }); fx();
 })();
+
+/* Bandeau test de joignabilité (toutes pages sauf test, espace client, ERP) */
+(function () {
+  try {
+    var p = location.pathname;
+    if (/test-joignabilite|espace-client|erp|merci|desinscription/.test(p)) return;
+    if (sessionStorage.getItem('tj-ferme')) return;
+  } catch (e) {}
+  var b = document.createElement('div');
+  b.className = 'tj-band';
+  b.innerHTML = '<a href="/test-joignabilite?utm_source=bandeau" class="tj-l"><strong>📞 Vos clients arrivent-ils à vous joindre ?</strong> <span>On vous appelle une fois, sans prévenir, et vous recevez le verdict. Test gratuit →</span></a><button type="button" class="tj-x" aria-label="Fermer">×</button>';
+  var s = document.createElement('style');
+  s.textContent = '.tj-band{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:10px;background:#14213D;color:#FFF8F1;font:600 14px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;padding:9px 44px 9px 16px;text-align:center}.tj-l{color:#FFF8F1;text-decoration:none}.tj-l strong{color:#FF8A6B}.tj-l:hover span{text-decoration:underline}.tj-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#FFF8F1;font-size:22px;line-height:1;cursor:pointer;opacity:.7}@media(max-width:640px){.tj-l span{display:block;font-weight:500;font-size:13px}}';
+  document.head.appendChild(s);
+  document.body.insertBefore(b, document.body.firstChild);
+  b.querySelector('.tj-x').addEventListener('click', function () { b.remove(); try { sessionStorage.setItem('tj-ferme', '1'); } catch (e) {} });
+})();

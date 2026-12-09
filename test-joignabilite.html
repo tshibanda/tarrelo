@@ -201,7 +201,7 @@ html{scroll-behavior:smooth}</style>
 <a href="/tarifs" class="btn" style="flex: 1; background: #FF6B4A; color: #14213D">14 jours gratuits</a>
 <a href="/demo" class="btn" style="border: 1.5px solid #14213D; color: #14213D">Démo</a>
 </div>
-<script src="/assets/site.js?v=20261207t" defer></script>
+<script src="/assets/site.js?v=20261209a" defer></script>
 <script src="/assets/sortie.js?v=1" defer></script>
 <script>(function(){var f=document.getElementById('tj'),m=document.getElementById('tj-msg');f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');var d={entreprise:f.entreprise.value.trim(),metier:f.metier.value.trim(),telephone:f.telephone.value.trim(),email:f.email.value.trim(),consent:f.consent.checked,newsletter:f.newsletter.checked,'site-web':f['site-web'].value};b.disabled=true;m.textContent='Envoi…';fetch('https://tarrelo.app.n8n.cloud/webhook/tarrelo/joignabilite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json();}).then(function(j){if(j.ok){m.textContent='✅ Test programmé. Nous appellerons ce numéro dans les 48 h ouvrées. Le résultat arrivera à '+d.email+'.';f.reset();}else{m.textContent=j.message||'Vérifiez le numéro (format français) et l’e-mail, puis réessayez.';b.disabled=false;}}).catch(function(){m.textContent='Erreur réseau, réessayez dans un instant.';b.disabled=false;});});})();</script>
 </body>
