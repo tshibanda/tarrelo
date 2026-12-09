@@ -6,7 +6,7 @@ STD, PREM = 'https://buy.stripe.com/cNi8wO4Wi10efxTbq7ebu04', 'https://buy.strip
 CTA_SUB_BF = "Installation et 1er mois offerts avec le code <strong>BLACKFRIDAY</strong>, jusqu'au 30 novembre à 23h59."
 CTA_SUB = "14 jours d'essai gratuit, sans engagement. Vous gardez votre numéro."
 FAQ_PRIX_BF = "Standard à 69 €/mois, Premium à 89 €/mois, sans engagement. Avec le code BLACKFRIDAY jusqu'au 30 novembre à 23h59 : 49 € et 69 €/mois à vie, installation et premier mois offerts."
-FAQ_PRIX = "Standard à 69 €/mois, Premium à 89 €/mois, installation offerte, 14 jours d'essai gratuit sans carte bancaire, sans engagement."
+FAQ_PRIX = "Standard à 69 €/mois, Premium à 89 €/mois, installation offerte, 14 jours d'essai gratuit, sans engagement."
 R = [
   (STD_BF, STD), (PREM_BF, PREM),
   ("Essayer 1 mois offert", "Essayer 14 jours gratuits"),
@@ -20,7 +20,7 @@ R = [
   ("Tarrelo coûte 49 €.", "Tarrelo coûte 69 €."),
   ("3 minutes d'inscription. Code BLACKFRIDAY : premier mois offert.", "3 minutes d'inscription. 14 jours d'essai gratuit."),
   ("Prix nets, TVA non applicable (art. 293 B du CGI). Offres Black Friday activées avec le code BLACKFRIDAY à l'inscription, jusqu'au 30 novembre 2026 à 23h59. Ensuite : Standard 69 €/mois, Premium 89 €/mois.",
-   "Prix nets, TVA non applicable (art. 293 B du CGI). Installation offerte. 14 jours d'essai gratuit, sans carte bancaire."),
+   "Prix nets, TVA non applicable (art. 293 B du CGI). Installation offerte. 14 jours d'essai gratuit."),
   ("Aucun prélèvement pendant le mois offert", "Aucun prélèvement d'abonnement pendant l'essai"),
   ("Comparez ce chiffre au prix de Tarrelo (<a href=\"/tarifs\">dès 49 €/mois avec le code BLACKFRIDAY</a>)", "Comparez ce chiffre au prix de Tarrelo (<a href=\"/tarifs\">dès 69 €/mois</a>)"),
   ("69 € ou 89 €/mois (49 € ou 69 € avec BLACKFRIDAY)", "69 € ou 89 €/mois"),
@@ -31,7 +31,7 @@ R = [
   ("Code BLACKFRIDAY jusqu&#x27;au 30/11 : 49 € et 69 €/mois à vie, installation et 1er mois offerts.", "Installation 99 €, 14 jours d'essai gratuit."),
   ("Tarifs : réceptionniste IA dès 49 €/mois", "Tarifs : réceptionniste IA dès 69 €/mois"),
   ("Deux formules simples, sans engagement, sans frais cachés. Jusqu'au 30 novembre à 23h59, le code BLACKFRIDAY vous fait économiser 20 € par mois à vie, plus l'installation et le premier mois.",
-   "Deux formules simples, sans engagement, sans frais cachés. Installation offerte et 14 jours d'essai gratuit, sans carte bancaire."),
+   "Deux formules simples, sans engagement, sans frais cachés. Installation offerte et 14 jours d'essai gratuit."),
   ("Elle est opérationnelle en 2 jours ouvrés. L'installation est offerte avec le code BLACKFRIDAY.", "Elle est opérationnelle en 2 jours ouvrés. L'installation est offerte."),
   ("Récupérez ces clients dès cette semaine.", "Récupérez ces clients dès cette semaine."),
   ('dès 69 €/mois avec le code BLACKFRIDAY</a>)', 'dès 69 €/mois</a>)'),
