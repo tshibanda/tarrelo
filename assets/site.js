@@ -81,7 +81,25 @@
   }
   var q = new URLSearchParams(location.search);
   send({ t: 'v', p: location.pathname.replace(/\.html$/, '') || '/', r: document.referrer, w: window.innerWidth, s: q.get('utm_source') || '' });
-  window.tarreloTrack = function (n) { send({ t: 'e', n: n, p: location.pathname.replace(/\.html$/, '') || '/' }); };
+  // Prospect arrivé par son lien personnel : identifiant signé dans l'URL (pk), conservé de lien en lien, sans cookie ni stockage
+  var pk = /^c\d+-[a-f0-9]{10}$/.test(q.get('pk') || '') ? q.get('pk') : '';
+  function vis(ev) {
+    if (!pk) return;
+    var u = 'https://tarrelo.app.n8n.cloud/webhook/tarrelo/v?pk=' + pk + '&p=' + encodeURIComponent(location.pathname.replace(/\.html$/, '') || '/') + (ev ? '&e=' + ev : '');
+    try { fetch(u, { mode: 'no-cors', keepalive: true }); } catch (e) { new Image().src = u; }
+  }
+  if (pk) {
+    vis('');
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      try {
+        var x = new URL(a.getAttribute('href'), location.href);
+        if (x.hostname.replace(/^www\./, '') !== 'tarrelo.com' || /^\/(p|a)\//.test(x.pathname) || x.searchParams.get('pk')) return;
+        x.searchParams.set('pk', pk);
+        a.setAttribute('href', x.pathname + x.search + x.hash);
+      } catch (e) {}
+    });
+  }
+  window.tarreloTrack = function (n) { send({ t: 'e', n: n, p: location.pathname.replace(/\.html$/, '') || '/' }); vis(n); };
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a');
     if (!a) return;
