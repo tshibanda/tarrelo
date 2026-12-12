@@ -110,6 +110,18 @@
       bd.innerHTML = '✅ <strong style="color:#fff">Votre assistant est déjà configuré</strong> : il ne reste qu’à l’activer (2 minutes). Rien n’est prélevé pendant 14 jours, sans engagement, numéro conservé. <a href="/p/' + pk + '#rappel" style="color:#FF8A6B;font-weight:800">Une question ? On vous rappelle</a>';
       document.body.insertBefore(bd, document.body.firstChild);
     }
+    // Intention de sortie (ordinateur) : une seule fois, rappel que l'assistant reste prêt et proposition de rappel
+    var sortieVue = false;
+    document.addEventListener('mouseout', function (e) {
+      if (sortieVue || e.relatedTarget || e.clientY > 8) return;
+      sortieVue = true;
+      var m = document.createElement('div');
+      m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+      m.style.cssText = 'position:fixed;inset:0;z-index:1001;background:rgba(20,33,61,.55);display:flex;align-items:center;justify-content:center;padding:16px';
+      m.innerHTML = '<div style="background:#fff;color:#14213D;border-radius:18px;max-width:420px;padding:26px;font:16px/1.55 \'Plus Jakarta Sans\',system-ui,sans-serif;position:relative"><button aria-label="Fermer" style="position:absolute;top:8px;right:12px;background:none;border:0;font-size:24px;cursor:pointer;color:#4A5568">×</button><h2 style="margin:0 0 8px;font-size:22px;font-weight:800">Votre assistant reste prêt</h2><p style="margin:0 0 16px">Une hésitation ? Nicolas, l’assistant IA de Tarrelo, vous rappelle en 5 minutes pour répondre à vos questions. Rien à payer, aucun engagement.</p><a href="/p/' + pk + '#rappel" style="display:inline-block;background:#FF6B4A;color:#14213D;font-weight:800;text-decoration:none;padding:13px 18px;border-radius:12px">Être rappelé</a></div>';
+      m.addEventListener('click', function (ev) { if (ev.target === m || ev.target.tagName === 'BUTTON') m.remove(); });
+      document.body.appendChild(m);
+    });
   }
   window.tarreloTrack = function (n) { send({ t: 'e', n: n, p: location.pathname.replace(/\.html$/, '') || '/' }); vis(n); };
   document.addEventListener('click', function (e) {
@@ -236,6 +248,7 @@
   try {
     var p = location.pathname;
     if (/test-joignabilite|espace-client|erp|merci|desinscription/.test(p)) return;
+    if (/[?&]pk=c\d+-[a-f0-9]{10}/.test(location.search)) return; // prospect identifié : pas de distraction, son bandeau dédié s'affiche
     if (sessionStorage.getItem('tj-ferme')) return;
   } catch (e) {}
   var b = document.createElement('div');

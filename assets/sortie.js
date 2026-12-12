@@ -2,6 +2,7 @@
 (function () {
   var EXCLU = /^\/(espace-client|commande|merci|activer-compte|demo|test-joignabilite|stop|newsletter|calculateur|partenaires|p\/|a\/)/;
   if (EXCLU.test(location.pathname)) return;
+  if (/[?&]pk=c\d+-[a-f0-9]{10}/.test(location.search)) return; // prospect identifié : fenêtre dédiée dans site.js
   var CLE = 'tr_sortie', DELAI = 14 * 24 * 3600 * 1000;
   function lire() { try { return Number(localStorage.getItem(CLE) || 0); } catch (e) { return 0; } }
   function noter() { try { localStorage.setItem(CLE, String(Date.now())); } catch (e) {} }
