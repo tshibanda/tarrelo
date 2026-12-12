@@ -30,6 +30,14 @@
   force = true
 
 # Suivi des e-mails (ouvertures et clics) sous le domaine tarrelo.com
+# Pixel d'ouverture servi par Netlify (ne consomme plus d'exécution n8n)
+[[redirects]]
+  from = "/t"
+  to = "/assets/px.gif"
+  status = 200
+  force = true
+  query = {k = "o"}
+
 [[redirects]]
   from = "/t"
   to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/t"
