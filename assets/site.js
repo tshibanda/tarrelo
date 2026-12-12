@@ -98,6 +98,18 @@
         a.setAttribute('href', x.pathname + x.search + x.hash);
       } catch (e) {}
     });
+    // Paiement Stripe : on rattache l'abonnement au prospect (client_reference_id), sans donnée personnelle
+    document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function (a) {
+      try { var x = new URL(a.href); if (!x.searchParams.get('client_reference_id')) { x.searchParams.set('client_reference_id', pk); a.href = x.toString(); } } catch (e) {}
+    });
+    // Page tarifs / commande : rappel que son assistant est déjà prêt + garanties, juste avant de choisir
+    if (/^\/(tarifs|commande)/.test(location.pathname)) {
+      var bd = document.createElement('div');
+      bd.setAttribute('role', 'note');
+      bd.style.cssText = 'background:#14213D;color:#FFF8F1;padding:14px 20px;text-align:center;font:600 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif';
+      bd.innerHTML = '✅ <strong style="color:#fff">Votre assistant est déjà configuré</strong> : il ne reste qu’à l’activer (2 minutes). Rien n’est prélevé pendant 14 jours, sans engagement, numéro conservé. <a href="/p/' + pk + '#rappel" style="color:#FF8A6B;font-weight:800">Une question ? On vous rappelle</a>';
+      document.body.insertBefore(bd, document.body.firstChild);
+    }
   }
   window.tarreloTrack = function (n) { send({ t: 'e', n: n, p: location.pathname.replace(/\.html$/, '') || '/' }); vis(n); };
   document.addEventListener('click', function (e) {
