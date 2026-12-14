@@ -203,5 +203,6 @@ var r=document.getElementById('res');r.hidden=false;r.scrollIntoView({behavior:'
 if(d.outil==='calculateur'){d.appels=+document.getElementById('c-appels').value;d.panier=+document.getElementById('c-panier').value;d.taux=+document.getElementById('c-taux').value;}
 else{var r=[];for(var i=0;i<8;i++){var x=document.querySelector('input[name=q'+i+']:checked');r.push(x?+x.value:0);}d.reponses=r;}
 b.disabled=true;m.textContent='Envoi…';fetch('https://tarrelo.app.n8n.cloud/webhook/tarrelo/outil/resultat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json();}).then(function(j){if(j.ok){m.textContent='✅ C’est envoyé à '+d.email+'.';}else{m.textContent='❌ Vérifiez votre adresse e-mail.';b.disabled=false;}}).catch(function(){m.textContent='❌ Erreur réseau, réessayez.';b.disabled=false;});});});})();</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5c8d91ca549549fd8a6a05d3352d1778"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

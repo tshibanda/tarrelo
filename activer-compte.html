@@ -178,5 +178,6 @@ f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity(
 b.disabled=true;b.textContent='Activation…';st.hidden=true;
 post('activer',{token:tok,password:f.password.value}).then(function(j){if(j&&j.ok){f.innerHTML='<h2 style="font-size: 24px; font-weight: 800">Espace activé ✔</h2><p>Connectez-vous dès maintenant avec <strong></strong> et votre mot de passe.</p><a href="/espace-client" class="btn" style="background: #FF6B4A; color: #14213D">Accéder à mon espace</a>';f.querySelector('strong').textContent=j.email||'';}else{msg((j&&j.error)||'Activation impossible.');b.disabled=false;b.textContent='Activer mon espace';}}).catch(function(){msg('Service momentanément indisponible. Écrivez-nous à contact@tarrelo.com.');b.disabled=false;b.textContent='Activer mon espace';});});})();
 </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5c8d91ca549549fd8a6a05d3352d1778"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
