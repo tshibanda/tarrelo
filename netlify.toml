@@ -15,6 +15,13 @@
   force = true
 
 
+# Rappel en 1 clic (lien SMS / e-mail, servi par n8n)
+[[redirects]]
+  from = "/r/*"
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/rappel?k=:splat"
+  status = 200
+  force = true
+
 # Pages personnelles prospects (servies par n8n)
 [[redirects]]
   from = "/p/*"
