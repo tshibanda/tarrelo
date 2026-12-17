@@ -375,7 +375,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}
 <li style="display:flex;gap:12px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:10px;background:#FFE9E2;display:grid;place-items:center">🛠️</span><span><strong>Zéro effort.</strong> Vous gardez votre numéro, on installe tout avec vous en 10 minutes.</span></li>
 <li style="display:flex;gap:12px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:10px;background:#FFE9E2;display:grid;place-items:center">🎧</span><span><strong>Écoutez avant de décider.</strong> On prépare un assistant à votre nom, vous l’appelez vous-même.</span></li>
 <li style="display:flex;gap:12px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:10px;background:#FFE9E2;display:grid;place-items:center">🌙</span><span><strong>L’esprit tranquille.</strong> Soirs, week-ends, interventions : les urgences vous sont transférées, le reste arrive en récap SMS.</span></li>
-<li style="display:flex;gap:12px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:10px;background:#FFE9E2;display:grid;place-items:center">💶</span><span><strong>69 €/mois, environ 2,30 €/jour.</strong> Un seul client récupéré rembourse l’abonnement. 14 jours gratuits, sans engagement.</span></li>
+<li style="display:flex;gap:12px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:10px;background:#FFE9E2;display:grid;place-items:center">💶</span><span><strong>69 €/mois, environ 2,30 €/jour.</strong> Un seul client récupéré rembourse l’abonnement. 14 jours gratuits, sans engagement et sans carte bancaire.</span></li>
 </ul>
 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px">
 <a href="/demo" class="btn" style="background: #FF6B4A; color: #14213D">🎧 Écouter mon assistant</a>
@@ -548,6 +548,25 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}
 </div>
 </div>
 </section>
+<section id="installation" style="padding: 72px 0; background: #FFF8F1; border-top: 1px solid #E8DFD3">
+<div class="wrap" style="max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; gap: 40px; flex-wrap: wrap; align-items: center">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 14px; font-weight: 600; color: #B83A1E">Le plus simple</p>
+<h2 class="h2x" style="font-size: 36px; line-height: 1.15; font-weight: 800; letter-spacing: -1px">On installe votre assistant avec vous, au téléphone</h2>
+<p style="font-size: 17px; color: #4A5568">Laissez votre numéro : nous vous rappelons et nous configurons tout ensemble en 10 minutes. Vous gardez votre numéro. Installation offerte, puis 14 jours d’essai gratuits, sans engagement et sans carte bancaire.</p>
+</div>
+<form class="inst-form" style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #E8DFD3; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<label style="font-size: 14px; font-weight: 600">Entreprise<input name="entreprise" required maxlength="80" autocomplete="organization" style="display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:12px;border:1px solid #E8DFD3;border-radius:10px;font:inherit"></label>
+<label style="font-size: 14px; font-weight: 600">Prénom<input name="prenom" maxlength="40" autocomplete="given-name" style="display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:12px;border:1px solid #E8DFD3;border-radius:10px;font:inherit"></label>
+<label style="font-size: 14px; font-weight: 600">Téléphone<input name="telephone" required type="tel" autocomplete="tel" placeholder="06 12 34 56 78" style="display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:12px;border:1px solid #E8DFD3;border-radius:10px;font:inherit"></label>
+<label style="font-size: 14px; font-weight: 600">Quand vous rappeler ?<select name="creneau" style="display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:12px;border:1px solid #E8DFD3;border-radius:10px;font:inherit;background:#fff"><option>Dès que possible</option><option>Ce midi (12h-14h)</option><option>En fin de journée (17h-19h)</option><option>Samedi matin</option></select></label>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<label style="font-size: 13px; color: #4A5568; display: flex; gap: 8px; align-items: flex-start"><input type="checkbox" name="consent" style="margin-top:3px"> J’accepte d’être rappelé par Tarrelo à ce numéro (par notre assistant IA Nicolas) pour installer mon assistant.</label>
+<button type="submit" style="background:#FF6B4A;color:#14213D;font-weight:800;border:0;border-radius:12px;padding:14px 20px;font:inherit;font-weight:800;cursor:pointer;min-height:48px">Être rappelé pour l’installation</button>
+<p class="inst-msg" style="font-size: 13px; color: #B83A1E; margin: 0" aria-live="polite"></p>
+</form>
+</div>
+</section>
 <section id="tarifs" style="padding: 88px 0">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
@@ -625,7 +644,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}
 <div class="wrap">
 <div style="background: #FF6B4A; border-radius: 24px; padding: 64px 40px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
 <h2 class="h2x" style="font-size: 44px; line-height: 1.12; font-weight: 800; letter-spacing: -1px; color: #14213D; max-width: 720px">Votre prochain client appelle peut-être en ce moment.</h2>
-<p style="font-size: 18px; color: #14213D">14 jours d'essai gratuit, sans engagement. Vous gardez votre numéro.</p>
+<p style="font-size: 18px; color: #14213D">14 jours d'essai gratuit, sans engagement et sans carte bancaire. Vous gardez votre numéro.</p>
 <a href="#tarifs" class="btn" style="background: #14213D; color: #FFF8F1">Essayer 14 jours gratuits</a>
 </div>
 </div>
@@ -675,7 +694,7 @@ set('appels',A);set('panierTxt',fmt(P));set('taux',T);set('chantiers',Math.round
 [a,p,t].forEach(function(i){i&&i.addEventListener('input',calc);});if(a)calc();
 })();
 </script>
-<script src="/assets/site.js?v=20261212d" defer></script>
+<script src="/assets/site.js?v=20261217n" defer></script>
 <script src="/assets/sortie.js?v=2" defer></script>
 <script src="/assets/demo-vocale.js?v=3" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5c8d91ca549549fd8a6a05d3352d1778"}'></script><!-- End Cloudflare Web Analytics -->
