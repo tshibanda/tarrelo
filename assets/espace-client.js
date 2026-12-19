@@ -559,6 +559,9 @@
     initLogin();
     var q = new URLSearchParams(location.search);
     if (q.get('apercu') === 'premium' || q.get('apercu') === 'standard') { DEMO = q.get('apercu'); start(); return; }
+    // 20 déc. : connexion par lien (e-mail de bienvenue / SMS), sans mot de passe : /espace-client#s=<jeton de session>
+    var h = /[#&]s=([A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+)/.exec(location.hash || '');
+    if (h) { store(KEY, h[1]); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     T = load(KEY);
     if (T) start();
   });
