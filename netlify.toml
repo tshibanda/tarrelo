@@ -15,6 +15,13 @@
   force = true
 
 
+# « Je garde cet assistant » : session d'essai Stripe préremplie (servie par n8n)
+[[redirects]]
+  from = "/g/*"
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/garder?k=:splat"
+  status = 200
+  force = true
+
 # Rappel en 1 clic (lien SMS / e-mail, servi par n8n)
 [[redirects]]
   from = "/r/*"
