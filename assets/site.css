@@ -248,3 +248,17 @@ main [style*="background: #FFFFFF"][style*="border-radius"],main .card{backgroun
 .site-hd .navlinks .navdd{margin-left:auto}
 @media (max-width:1460px){.site-hd .navlinks a[href="/espace-client"].btn{margin-left:auto}}
 @media (max-width:1120px){.site-hd .navlinks a[href="/tarifs"].btn{margin-left:auto}}
+
+/* Accueil simplifié (19 déc. 2026) */
+.nav-simple{display:flex;align-items:center;gap:26px}
+.nav-simple .nl-muted{color:#4A5568}
+.nav-simple .btn{margin-left:8px}
+.vid-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center}
+.steps3{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.steps3 li{display:flex;gap:14px;align-items:flex-start;font-size:16px;line-height:1.55;color:#4A5568}
+.steps3 li b{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#FF8A6B,#F2553A);color:#fff;font:800 16px 'Plus Jakarta Sans',system-ui,sans-serif}
+.steps3 strong{color:#14213D}
+@media (max-width:900px){.vid-grid{grid-template-columns:1fr;gap:28px}}
+.site-hd .nav-simple{flex:1;margin-left:40px}
+.site-hd .nav-simple .nl:first-child{margin-left:auto}
+.site-hd .nav-simple .btn{margin-left:auto!important}
