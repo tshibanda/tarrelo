@@ -243,8 +243,9 @@
   new MutationObserver(fx).observe(document.body, { childList: true, subtree: true }); fx();
 })();
 
-/* Bandeau test de joignabilité (toutes pages sauf test, espace client, ERP) */
+/* Bandeau test de joignabilité : retiré le 20 déc. (une seule action sur le site : « Entendre mon assistant » ; le test reste en bas de page) */
 (function () {
+  return;
   try {
     var p = location.pathname;
     if (/test-joignabilite|espace-client|erp|merci|desinscription/.test(p)) return;
