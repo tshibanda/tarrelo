@@ -333,9 +333,9 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}
 <section id="video" aria-labelledby="video-t" style="padding: 80px 0">
 <div class="wrap vid-grid">
 <div data-norv style="position: relative">
-<video id="video-cm" controls playsinline webkit-playsinline preload="metadata" poster="/assets/tarrelo-comment-ca-marche.jpg?v=3" src="/assets/tarrelo-comment-ca-marche.mp4?v=4" style="display:block;width:100%;aspect-ratio:16/9;border-radius:24px;background:#14213D;box-shadow:0 40px 80px -36px rgba(20,33,61,.55),0 0 0 6px rgba(255,107,74,.12)" aria-label="Vidéo : comment Tarrelo marche pour vous, 1 minute 10, sous-titrée, avec voix off"></video>
+<video id="video-cm" playsinline webkit-playsinline preload="metadata" poster="/assets/tarrelo-comment-ca-marche.jpg?v=3" src="/assets/tarrelo-comment-ca-marche.mp4?v=5" style="display:block;width:100%;aspect-ratio:16/9;border-radius:24px;background:#14213D;box-shadow:0 40px 80px -36px rgba(20,33,61,.55),0 0 0 6px rgba(255,107,74,.12)" aria-label="Vidéo : comment Tarrelo marche pour vous, 1 minute 10, sous-titrée, avec voix off"></video>
 <button type="button" id="video-cm-play" aria-label="Lire la vidéo" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border:0;border-radius:50%;background:#FF6B4A;color:#14213D;font-size:28px;line-height:76px;cursor:pointer;box-shadow:0 12px 30px -8px rgba(255,107,74,.9)">▶</button>
-<script>(function(){var v=document.getElementById('video-cm'),b=document.getElementById('video-cm-play');if(!v||!b)return;b.addEventListener('click',function(){b.style.display='none';var p=v.play();if(p&&p.catch)p.catch(function(){b.style.display='';});});v.addEventListener('play',function(){b.style.display='none';});})();</script>
+<script>(function(){var v=document.getElementById('video-cm'),b=document.getElementById('video-cm-play');if(!v||!b)return;var go=function(e){if(e)e.preventDefault();b.style.display='none';v.controls=true;var p=v.play();if(p&&p.catch)p.catch(function(){b.style.display='';});};b.addEventListener('click',go);v.addEventListener('click',function(e){if(v.paused&&!v.controls)go(e);});v.addEventListener('play',function(){b.style.display='none';v.controls=true;});})();</script>
 </div>
 <div style="display: flex; flex-direction: column; gap: 20px">
 <p class="eyebrow">Comment ça marche · 1 min 10</p>
