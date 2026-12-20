@@ -169,7 +169,7 @@
   document.querySelectorAll('main section').forEach(function (sec, i) {
     if (i === 0) return;
     var w = sec.querySelector('.wrap') || sec;
-    Array.prototype.slice.call(w.children, 0, 12).forEach(function (el, j) { el.style.setProperty('--d', Math.min(j, 6) * 0.07 + 's'); els.push(el); });
+    Array.prototype.slice.call(w.children, 0, 12).forEach(function (el, j) { if (el.hasAttribute('data-norv')) return; el.style.setProperty('--d', Math.min(j, 6) * 0.07 + 's'); els.push(el); });
   });
   document.querySelectorAll('main .pc').forEach(function (el) { if (els.indexOf(el) < 0) els.push(el); });
   var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });

@@ -257,7 +257,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}
 <nav aria-label="Menu mobile" class="wrap" style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px; padding-bottom: 24px">
 <a href="#video" class="mnav-l">Comment ça marche</a><a href="#tarifs" class="mnav-l">Tarifs</a><a href="/espace-client" class="mnav-l">Espace client</a>
 <a href="/demo" class="btn" style="background: #FF6B4A; color: #14213D; margin-top: 16px">Entendre mon assistant</a>
-<p class="mnav-t" style="margin-top: 18px">Votre métier</p><div class="mnav-grid"><a href="/plombiers">Plombiers</a><a href="/chauffagistes">Chauffagistes</a><a href="/couvreurs">Couvreurs</a><a href="/electriciens">Électriciens</a><a href="/garages">Garages et carrossiers</a><a href="/cabinets-paramedicaux">Cabinets paramédicaux</a><a href="/agences-immobilieres">Agences immobilières</a><a href="/serruriers">Serruriers</a><a href="/peintres">Peintres en bâtiment</a><a href="/climatisation">Climatisation et PAC</a><a href="/menuisiers">Menuisiers</a><a href="/carreleurs">Carreleurs</a><a href="/paysagistes">Paysagistes</a><a href="/demenageurs">Déménageurs</a><a href="/nettoyage">Entreprises de nettoyage</a><a href="/autres-metiers">Autres métiers</a></div>
+
 </nav></div>
 </header>
 
@@ -332,11 +332,10 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}
 </section>
 <section id="video" aria-labelledby="video-t" style="padding: 80px 0">
 <div class="wrap vid-grid">
-<div style="position: relative">
-<div aria-hidden="true" style="position:absolute;inset:-40px;background:radial-gradient(closest-side,rgba(255,107,74,.30),transparent 75%);filter:blur(8px);z-index:0"></div>
-<video controls playsinline preload="none" poster="/assets/tarrelo-comment-ca-marche.jpg?v=3" style="position:relative;z-index:1;display:block;width:100%;aspect-ratio:16/9;border-radius:24px;background:#14213D;box-shadow:0 40px 80px -36px rgba(20,33,61,.55)" aria-label="Vidéo : comment Tarrelo marche pour vous, 1 minute 10, sous-titrée, avec voix off">
-<source src="/assets/tarrelo-comment-ca-marche.mp4?v=3" type="video/mp4">
-</video>
+<div data-norv style="position: relative">
+<video id="video-cm" controls playsinline webkit-playsinline preload="metadata" poster="/assets/tarrelo-comment-ca-marche.jpg?v=3" src="/assets/tarrelo-comment-ca-marche.mp4?v=4" style="display:block;width:100%;aspect-ratio:16/9;border-radius:24px;background:#14213D;box-shadow:0 40px 80px -36px rgba(20,33,61,.55),0 0 0 6px rgba(255,107,74,.12)" aria-label="Vidéo : comment Tarrelo marche pour vous, 1 minute 10, sous-titrée, avec voix off"></video>
+<button type="button" id="video-cm-play" aria-label="Lire la vidéo" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border:0;border-radius:50%;background:#FF6B4A;color:#14213D;font-size:28px;line-height:76px;cursor:pointer;box-shadow:0 12px 30px -8px rgba(255,107,74,.9)">▶</button>
+<script>(function(){var v=document.getElementById('video-cm'),b=document.getElementById('video-cm-play');if(!v||!b)return;b.addEventListener('click',function(){b.style.display='none';var p=v.play();if(p&&p.catch)p.catch(function(){b.style.display='';});});v.addEventListener('play',function(){b.style.display='none';});})();</script>
 </div>
 <div style="display: flex; flex-direction: column; gap: 20px">
 <p class="eyebrow">Comment ça marche · 1 min 10</p>
@@ -516,7 +515,7 @@ set('appels',A);set('panierTxt',fmt(P));set('taux',T);set('chantiers',Math.round
 [a,p,t].forEach(function(i){i&&i.addEventListener('input',calc);});if(a)calc();
 })();
 </script>
-<script src="/assets/site.js?v=20261220a" defer></script>
+<script src="/assets/site.js?v=20261220b" defer></script>
 <script src="/assets/sortie.js?v=3" defer></script>
 <script src="/assets/demo-vocale.js?v=3" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5c8d91ca549549fd8a6a05d3352d1778"}'></script><!-- End Cloudflare Web Analytics -->
