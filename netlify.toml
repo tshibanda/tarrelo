@@ -15,6 +15,13 @@
   force = true
 
 
+# Offre 2 mois gratuits (prospects chauds), jusqu'au 23 déc. 2026 23h59 ; ensuite renvoyer vers /tarifs
+[[redirects]]
+  from = "/2mois"
+  to = "https://buy.stripe.com/3cI5kC88ucIW5Xj3XFebu06"
+  status = 302
+  force = true
+
 # « Je garde cet assistant » : session d'essai Stripe préremplie (servie par n8n)
 [[redirects]]
   from = "/g/*"
