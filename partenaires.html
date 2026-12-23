@@ -124,17 +124,17 @@ html{scroll-behavior:smooth}</style>
 <a href="/#video" class="nl">Comment ça marche</a>
 <a href="/tarifs" class="nl">Tarifs</a>
 <a href="/espace-client" class="nl nl-muted">Espace client</a>
-<a href="/demo" class="btn" style="background: #FF6B4A; color: #14213D; min-height: 44px; padding: 0 20px; font-size: 15px">Entendre mon assistant</a>
+<a href="/#rappel" class="btn" style="background: #FF6B4A; color: #14213D; min-height: 44px; padding: 0 20px; font-size: 15px">Rappelez-moi</a>
 </nav>
 <div class="mobonly" style="align-items: center; gap: 8px">
-<a href="/demo" class="btn" style="background: #FF6B4A; color: #14213D; min-height: 44px; padding: 0 16px; font-size: 15px">Écouter</a>
+<a href="/#rappel" class="btn" style="background: #FF6B4A; color: #14213D; min-height: 44px; padding: 0 16px; font-size: 15px">Rappelez-moi</a>
 <button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
 </div>
 </div>
 <div id="mnav" class="mnav" hidden>
 <nav aria-label="Menu mobile" class="wrap" style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px; padding-bottom: 24px">
 <a href="/#video" class="mnav-l">Comment ça marche</a><a href="/tarifs" class="mnav-l">Tarifs</a><a href="/espace-client" class="mnav-l">Espace client</a>
-<a href="/demo" class="btn" style="background: #FF6B4A; color: #14213D; margin-top: 16px">Entendre mon assistant</a>
+<a href="/#rappel" class="btn" style="background: #FF6B4A; color: #14213D; margin-top: 16px">Rappelez-moi</a>
 
 </nav></div>
 </header>
@@ -190,9 +190,9 @@ html{scroll-behavior:smooth}</style>
 </div>
 </footer>
 <div class="mcta" style="position: sticky; bottom: 0; z-index: 6; background: #FFF8F1; border-top: 1px solid #E8DFD3; padding: 12px 20px; gap: 10px">
-<a href="/demo" class="btn" style="flex: 1; background: #FF6B4A; color: #14213D">▶&nbsp; Entendre mon assistant</a>
+<a href="/#rappel" class="btn" style="flex: 1; background: #FF6B4A; color: #14213D">Rappelez-moi</a>
 </div>
-<script src="/assets/site.js?v=20261220b" defer></script>
+<script src="/assets/site.js?v=20261223a" defer></script>
 <script src="/assets/sortie.js?v=3" defer></script>
 <script>(function(){var f=document.getElementById('pf'),m=document.getElementById('pf-msg');f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');var d={structure:f.structure.value.trim(),type:f.type.value,nom:f.nom.value.trim(),email:f.email.value.trim(),telephone:f.telephone.value.trim(),consent:f.consent.checked,'site-web':f['site-web'].value};b.disabled=true;m.textContent='Envoi…';fetch('https://tarrelo.app.n8n.cloud/webhook/tarrelo/partenaires/inscription',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json();}).then(function(j){if(j.ok){m.innerHTML='✅ Bienvenue ! Votre lien : <strong>'+j.lien.replace(/</g,'')+'</strong><br>Il vous a aussi été envoyé par e-mail.';f.reset();}else{m.textContent='Vérifiez l’e-mail, le nom de la structure et la case d’accord, puis réessayez.';b.disabled=false;}}).catch(function(){m.textContent='Erreur réseau, réessayez dans un instant.';b.disabled=false;});});})();</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5c8d91ca549549fd8a6a05d3352d1778"}'></script><!-- End Cloudflare Web Analytics -->

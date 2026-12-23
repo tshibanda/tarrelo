@@ -276,10 +276,10 @@
   var b = document.createElement('div'); b.className = 'nl-band';
   b.innerHTML = '<a href="/tarifs#noel">🎄 <strong>Offre de Noël</strong> : −20 €/mois à vie avec le code <code>NOEL</code>, 1er mois offert, sans engagement et sans carte bancaire · jusqu’au 24 déc. 23h59 →</a>';
   document.body.insertBefore(b, document.body.firstChild);
-  var cible = document.querySelector('#tarifs .g3') || (location.pathname.indexOf('/tarifs') === 0 ? document.querySelector('main .g3') : null);
+  var cible = document.querySelector('.prix-carte');
   if (cible) {
-    var c = document.createElement('div'); c.className = 'nl-offer'; c.id = 'noel';
-    c.innerHTML = '<div class="nl-main"><span class="nl-tag">Offre de Noël</span><p class="nl-title">−20 € par mois, <span>à vie</span>, sur Standard et Premium</p><div class="nl-perks"><span>✓ 1er mois offert</span><span>✓ Sans engagement et sans carte bancaire</span><span>✓ Installation faite avec vous, offerte</span></div></div>'
+    var c = document.createElement('div'); c.className = 'nl-offer'; c.id = 'noel'; c.style.cssText = 'max-width:880px;width:100%;box-sizing:border-box';
+    c.innerHTML = '<div class="nl-main"><span class="nl-tag">Offre de Noël</span><p class="nl-title">−20 € par mois, <span>à vie</span>, sur votre abonnement</p><div class="nl-perks"><span>✓ 1er mois offert</span><span>✓ Sans engagement et sans carte bancaire</span><span>✓ Installation faite avec vous, offerte</span></div></div>'
       + '<div class="nl-side"><p class="nl-lbl">Votre code</p><button type="button" class="nl-code" data-copy="NOEL">NOEL</button><p class="nl-end">Fin dans <strong data-fin="' + fin + '">quelques jours</strong></p></div>';
     cible.parentNode.insertBefore(c, cible);
     c.querySelector('.nl-code').addEventListener('click', function (e) { var t = e.currentTarget; try { navigator.clipboard.writeText('NOEL').then(function () { t.classList.add('ok'); setTimeout(function () { t.classList.remove('ok'); }, 1800); }); } catch (x) {} });
@@ -302,7 +302,7 @@
       if (!d.consent) { msg.textContent = 'Cochez la case pour que nous puissions vous rappeler.'; return; }
       btn.disabled = true; msg.textContent = 'Envoi…';
       fetch('https://tarrelo.app.n8n.cloud/webhook/tarrelo/installation', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
-        .then(function () { f.innerHTML = '<p style="font-size:18px;font-weight:700;margin:0">Merci, c’est noté !</p><p style="margin:8px 0 0">Notre assistant Nicolas vous rappelle très vite (du lundi au samedi, 9h-19h) pour installer votre assistant avec vous. 10 minutes suffisent, sans engagement et sans carte bancaire.</p>'; try { tarreloTrack('installation_demandee'); } catch (x) {} })
+        .then(function () { f.innerHTML = '<p style="font-size:18px;font-weight:700;margin:0">Merci, c’est noté !</p><p style="margin:8px 0 0">Notre assistant Nicolas vous rappelle dans les 5 minutes, entre 8h et 21h, depuis le 09 78 46 63 69. La nuit, il vous rappelle dès 8h.</p>'; try { tarreloTrack('installation_demandee'); } catch (x) {} })
         .catch(function () { btn.disabled = false; msg.textContent = 'Un souci réseau : réessayez ou appelez le 09 78 46 63 69.'; });
     });
   });
