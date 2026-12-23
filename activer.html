@@ -69,15 +69,18 @@ summary{cursor:pointer;font-weight:700;padding:4px 0}
 <section class="card" id="fixe">
 <details><summary>Ma ligne est un fixe ou une box</summary><p>Le code est différent. Décrochez, puis composez :</p><span class="code" id="codefixe"></span><p>Sur une Freebox :</p><span class="code" id="codefree"></span><p>Pour arrêter :</p><span class="code">#61#</span><p class="m">Certains opérateurs passent plutôt par l’espace client de la box, et l’appel renvoyé peut être facturé. Un doute ? Appelez-nous, on le fait avec vous.</p></details>
 </section>
+<section class="card" id="voip">
+<details><summary>Ma ligne passe par Internet (OVH, Ringover, Zadarma…)</summary><p>Ces lignes n’acceptent pas toujours les codes. Le renvoi se règle dans votre compte chez l’opérateur : cherchez « Renvoi d’appel », choisissez « en cas de non-réponse », puis indiquez ce numéro :</p><span class="code" id="numvoip"></span><p class="m">Les minutes renvoyées peuvent être facturées par votre opérateur. Appelez-nous si vous ne trouvez pas le réglage.</p></details>
+</section>
 <p class="m" style="margin-top:22px">Ça ne marche pas ? Appelez le <a href="tel:+33978466369">09 78 46 63 69</a> ou écrivez à <a href="mailto:contact@tarrelo.com">contact@tarrelo.com</a>.</p>
 </main>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); };
   var n = (new URLSearchParams(location.search).get('n') || '').replace(/[^0-9]/g, '').replace(/^33/, '0');
-  if (!/^0[1-9][0-9]{8}$/.test(n)) { $('avec').hidden = true; $('fixe').hidden = true; $('sans').hidden = false; return; }
+  if (!/^0[1-9][0-9]{8}$/.test(n)) { $('avec').hidden = true; $('fixe').hidden = true; $('voip').hidden = true; $('sans').hidden = false; return; }
   var code = '**004*' + n + '#';
-  $('code').textContent = code; $('codefixe').textContent = '*61*' + n + '#'; $('codefree').textContent = '*61*' + n + '*20#';
+  $('code').textContent = code; $('numvoip').textContent = n.replace(/(..)(?=.)/g, '$1 '); $('codefixe').textContent = '*61*' + n + '#'; $('codefree').textContent = '*61*' + n + '*20#';
   // iPhone refuse les liens d'appel contenant * ou # : on copie. Android ouvre le clavier avec le code déjà écrit.
   if (/Android/i.test(navigator.userAgent)) {
     var o = $('ouvrir'); o.hidden = false; o.href = 'tel:' + encodeURIComponent(code); o.className = 'btn';
