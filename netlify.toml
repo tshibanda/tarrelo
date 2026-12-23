@@ -28,10 +28,10 @@
   status = 302
   force = true
 
-# Offre 2 mois gratuits (prospects chauds), jusqu'au 23 déc. 2026 23h59 ; ensuite renvoyer vers /tarifs
+# Offre 2 mois gratuits supprimée le 23 déc. 2026 (décision d'Elie) : renvoi vers /tarifs
 [[redirects]]
   from = "/2mois"
-  to = "https://buy.stripe.com/3cI5kC88ucIW5Xj3XFebu06"
+  to = "/tarifs?utm_source=2mois-expire"
   status = 302
   force = true
 
