@@ -9,6 +9,12 @@
 
 # Une seule adresse officielle : https://tarrelo.com (sans www)
 [[redirects]]
+  from = "/verifier-numero"
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/numero"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "https://www.tarrelo.com/*"
   to = "https://tarrelo.com/:splat"
   status = 301
