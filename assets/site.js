@@ -107,7 +107,7 @@
       var bd = document.createElement('div');
       bd.setAttribute('role', 'note');
       bd.style.cssText = 'background:#14213D;color:#FFF8F1;padding:14px 20px;text-align:center;font:600 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif';
-      bd.innerHTML = '✅ <strong style="color:#fff">Votre assistant est déjà configuré</strong> : il ne reste qu’à l’activer (2 minutes). Rien n’est prélevé pendant 14 jours, sans engagement, numéro conservé. <a href="/p/' + pk + '#rappel" style="color:#FF8A6B;font-weight:800">Une question ? On vous rappelle</a>';
+      bd.innerHTML = '✅ <strong style="color:#fff">Votre assistant est déjà configuré</strong> : vous pouvez l’essayer 3 jours, sans carte bancaire ni engagement. <a href="/p/' + pk + '#essai" style="color:#FF8A6B;font-weight:800">Démarrer mes 3 jours</a>';
       document.body.insertBefore(bd, document.body.firstChild);
     }
     // Intention de sortie (ordinateur) : une seule fois, rappel que l'assistant reste prêt et proposition de rappel
@@ -274,12 +274,12 @@
     + '.nl-offer{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#14213D;color:#FFF8F1;border-radius:20px;padding:24px 28px;position:relative;overflow:hidden;margin:0 0 24px}.nl-offer:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:28px solid #FF6B4A;opacity:.12}.nl-main{display:flex;flex-direction:column;gap:12px;min-width:0;flex:1 1 420px;position:relative}.nl-tag{align-self:flex-start;background:#FF6B4A;color:#14213D;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}.nl-title{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;font-size:26px;line-height:1.2;letter-spacing:-.5px;margin:0}.nl-title span{color:#FF6B4A}.nl-perks{display:flex;flex-wrap:wrap;gap:8px}.nl-perks span{background:rgba(255,248,241,.08);border:1px solid rgba(255,248,241,.16);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500}.nl-side{display:flex;flex-direction:column;gap:8px;position:relative}.nl-lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin:0}.nl-code{font:inherit;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;font-size:20px;letter-spacing:.12em;color:#14213D;background:#FFF8F1;border:2px dashed #FF6B4A;border-radius:12px;padding:10px 16px;cursor:pointer;min-height:48px}.nl-code.ok:after{content:" Copié !";font-size:12px;letter-spacing:0;color:#2A9D8F}.nl-end{font-size:14px;margin:0;opacity:.9}.nl-end strong{color:#FF6B4A}@media(max-width:600px){.nl-offer{padding:20px}.nl-title{font-size:21px}}';
   document.head.appendChild(css);
   var b = document.createElement('div'); b.className = 'nl-band';
-  b.innerHTML = '<a href="/tarifs#noel">🎄 <strong>Offre de Noël</strong> : −20 €/mois à vie avec le code <code>NOEL</code>, 1er mois offert, sans engagement et sans carte bancaire · jusqu’au 24 déc. 23h59 →</a>';
+  b.innerHTML = '<a href="/tarifs#noel">🎄 <strong>Offre de Noël</strong> : −20 €/mois à vie avec le code <code>NOEL</code>, 1er mois offert, sans engagement (carte demandée) · jusqu’au 24 déc. 23h59 →</a>';
   document.body.insertBefore(b, document.body.firstChild);
   var cible = document.querySelector('.prix-carte');
   if (cible) {
     var c = document.createElement('div'); c.className = 'nl-offer'; c.id = 'noel'; c.style.cssText = 'max-width:940px;width:100%;box-sizing:border-box';
-    c.innerHTML = '<div class="nl-main"><span class="nl-tag">Offre de Noël</span><p class="nl-title">−20 € par mois, <span>à vie</span>, sur votre abonnement</p><div class="nl-perks"><span>✓ 1er mois offert</span><span>✓ Sans engagement et sans carte bancaire</span><span>✓ Installation faite avec vous, offerte</span></div></div>'
+    c.innerHTML = '<div class="nl-main"><span class="nl-tag">Offre de Noël</span><p class="nl-title">−20 € par mois, <span>à vie</span>, sur votre abonnement</p><div class="nl-perks"><span>✓ 1er mois offert</span><span>✓ Sans engagement (carte demandée, rien n’est prélevé pendant l’essai)</span><span>✓ Installation faite avec vous, offerte</span></div></div>'
       + '<div class="nl-side"><p class="nl-lbl">Votre code</p><button type="button" class="nl-code" data-copy="NOEL">NOEL</button><p class="nl-end">Fin dans <strong data-fin="' + fin + '">quelques jours</strong></p></div>';
     cible.parentNode.insertBefore(c, cible);
     c.querySelector('.nl-code').addEventListener('click', function (e) { var t = e.currentTarget; try { navigator.clipboard.writeText('NOEL').then(function () { t.classList.add('ok'); setTimeout(function () { t.classList.remove('ok'); }, 1800); }); } catch (x) {} });

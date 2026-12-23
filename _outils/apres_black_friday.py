@@ -4,9 +4,9 @@ ROOT = sys.argv[1]
 STD_BF, PREM_BF = 'https://buy.stripe.com/00waEWagC10eetP0Ltebu00', 'https://buy.stripe.com/9B600icoKcIWetPam3ebu01'
 STD, PREM = 'https://buy.stripe.com/cNi8wO4Wi10efxTbq7ebu04', 'https://buy.stripe.com/5kQ3cu2Oa9wKfxT3XFebu05'
 CTA_SUB_BF = "Installation et 1er mois offerts avec le code <strong>BLACKFRIDAY</strong>, jusqu'au 30 novembre à 23h59."
-CTA_SUB = "14 jours d'essai gratuit, sans engagement. Vous gardez votre numéro."
+CTA_SUB = "14 jours d'essai gratuit, sans engagement (carte demandée). Vous gardez votre numéro."
 FAQ_PRIX_BF = "Standard à 69 €/mois, Premium à 89 €/mois, sans engagement. Avec le code BLACKFRIDAY jusqu'au 30 novembre à 23h59 : 49 € et 69 €/mois à vie, installation et premier mois offerts."
-FAQ_PRIX = "Standard à 69 €/mois, Premium à 89 €/mois, installation offerte, 14 jours d'essai gratuit, sans engagement."
+FAQ_PRIX = "Standard à 69 €/mois, Premium à 89 €/mois, installation offerte, 14 jours d'essai gratuit, sans engagement (carte demandée)."
 R = [
   (STD_BF, STD), (PREM_BF, PREM),
   ("Essayer 1 mois offert", "Essayer 14 jours gratuits"),

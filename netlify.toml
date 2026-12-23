@@ -15,10 +15,10 @@
   force = true
 
 
-# Programme pilote : 3 artisans, 2 mois gratuits (lien Stripe limité à 3 inscriptions)
+# Programme pilote : en pause depuis le 23 déc. 2026 (lien Stripe désactivé)
 [[redirects]]
   from = "/pilote"
-  to = "https://buy.stripe.com/14A00i74qgZcadz51Jebu07"
+  to = "/tarifs"
   status = 302
   force = true
 
