@@ -278,7 +278,7 @@
   document.body.insertBefore(b, document.body.firstChild);
   var cible = document.querySelector('.prix-carte');
   if (cible) {
-    var c = document.createElement('div'); c.className = 'nl-offer'; c.id = 'noel'; c.style.cssText = 'max-width:880px;width:100%;box-sizing:border-box';
+    var c = document.createElement('div'); c.className = 'nl-offer'; c.id = 'noel'; c.style.cssText = 'max-width:940px;width:100%;box-sizing:border-box';
     c.innerHTML = '<div class="nl-main"><span class="nl-tag">Offre de Noël</span><p class="nl-title">−20 € par mois, <span>à vie</span>, sur votre abonnement</p><div class="nl-perks"><span>✓ 1er mois offert</span><span>✓ Sans engagement et sans carte bancaire</span><span>✓ Installation faite avec vous, offerte</span></div></div>'
       + '<div class="nl-side"><p class="nl-lbl">Votre code</p><button type="button" class="nl-code" data-copy="NOEL">NOEL</button><p class="nl-end">Fin dans <strong data-fin="' + fin + '">quelques jours</strong></p></div>';
     cible.parentNode.insertBefore(c, cible);
