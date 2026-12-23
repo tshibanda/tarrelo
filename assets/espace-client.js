@@ -335,13 +335,11 @@
       + '<div class="fa"><button class="b">Enregistrer et continuer</button></div></form>';
     if (id === 'ligne') {
       var num = A.numero_assistant, nl = A.numero_lisible, nn = String(num || '').replace('+33', '0');
-      var codes = num ? '<div class="codes"><h4>Activez le renvoi depuis votre ligne</h4><p class="m">Composez ces codes depuis le téléphone de votre ligne pro, puis appuyez sur Appeler.</p><table><tbody>'
-        + '<tr><td><strong>Recommandé</strong> : si vous ne décrochez pas (après ~20 s)</td><td><code>**61*' + nn + '**20#</code></td></tr>'
-        + '<tr><td>Si vous êtes déjà en ligne</td><td><code>**67*' + nn + '#</code></td></tr>'
-        + '<tr><td>Si votre téléphone est éteint ou sans réseau</td><td><code>**62*' + nn + '#</code></td></tr>'
-        + '<tr><td>Tous les appels, sans faire sonner votre téléphone</td><td><code>**21*' + nn + '#</code></td></tr>'
-        + '<tr><td>Désactiver tous les renvois</td><td><code>##002#</code></td></tr></tbody></table>'
-        + '<p class="m">Ligne fixe ou box : le renvoi s’active depuis votre espace opérateur ou avec les codes de votre opérateur. <a href="/ressources/renvoi-appel" target="_blank" rel="noopener">Guide pas à pas par opérateur</a>.</p></div>'
+      var codes = num ? '<div class="codes"><h4>Reliez votre téléphone à votre assistant</h4><p class="m">Une seule fois. Sur le téléphone que vos clients appellent, tapez le premier code, puis le bouton vert. Vous décrochez : rien ne change. Vous ne répondez pas : votre assistant prend l’appel.</p><table><tbody>'
+        + '<tr><td><strong>Activer</strong></td><td><code>**004*' + nn + '#</code></td></tr>'
+        + '<tr><td>Arrêter</td><td><code>##004#</code></td></tr></tbody></table>'
+        + '<p><a class="b" href="/activer?n=' + nn + '" target="_blank" rel="noopener">Activer pas à pas</a></p>'
+        + '<p class="m">Ligne fixe ou box : le code est différent, il est sur cette même page.</p></div>'
         : '<div class="warn">' + (c.ligne_pro ? 'Le numéro de votre assistant est en cours d’attribution. Il s’affichera ici avec les codes de renvoi à composer.' : 'Indiquez votre ligne pro : le numéro de votre assistant vous sera ensuite attribué.') + '</div>';
       return '<form data-sec="ligne">' + (num ? '<div class="nasst"><span class="m">Numéro de votre assistant</span><strong>' + esc(nl) + '</strong></div>' : '') + '<div class="fg">'
         + fld('Votre numéro professionnel *', inp('ligne_pro', c.ligne_pro ? lisible(c.ligne_pro) : '', '06 12 34 56 78 ou 01 23 45 67 89', 'tel'), 'Le numéro que vos clients appellent. Il ne change pas.')
