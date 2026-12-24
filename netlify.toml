@@ -49,6 +49,14 @@
   status = 200
   force = true
 
+# Visites internes (liste d'appels, ERP) : ne comptent pas comme un intérêt
+[[redirects]]
+  from = "/p/*"
+  query = {interne = ":interne"}
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/p?k=:splat&interne=:interne"
+  status = 200
+  force = true
+
 # Pages personnelles prospects (servies par n8n)
 [[redirects]]
   from = "/p/*"
