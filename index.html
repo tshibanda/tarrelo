@@ -181,6 +181,7 @@ p{margin:0}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.ecoute{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.ecoute button{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:10px 24px 10px 12px;border:0;border-radius:999px;background:#14213D;color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer}.ecoute button:focus-visible{outline:3px solid #FF6B4A;outline-offset:3px}.ecoute-i{width:36px;height:36px;border-radius:50%;background:#FF6B4A;flex:none;display:grid;place-items:center}.ecoute-i::before{content:"";border-left:12px solid #14213D;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}.ecoute button[aria-pressed=true] .ecoute-i::before{width:4px;height:14px;border:0;border-left:4px solid #14213D;border-right:4px solid #14213D;margin:0}.ecoute p{font-size:14.5px;color:#4A5568}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
 .navlinks{display:flex;gap:28px;align-items:center}
 .mcta{display:none}
@@ -248,8 +249,9 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}
 <section id="top" style="padding: 44px 0 72px">
 <div class="wrap hero">
 <div style="display: flex; flex-direction: column; gap: 24px">
-<h1 class="h1x" style="font-size: clamp(34px, 3.7vw, 50px) !important; line-height: 1.1 !important; font-weight: 800; letter-spacing: -1.2px">Vous êtes sur un chantier&nbsp;? <span style="color: #D9431F; -webkit-text-fill-color: #D9431F">Tarrelo répond au téléphone à votre place.</span></h1>
-<p style="font-size: 20px; line-height: 1.55; color: #4A5568; max-width: 540px">Il note ce que veut votre client et vous l’envoie par SMS. C’est un assistant téléphonique IA : il répond quand vous ne décrochez pas, jour et nuit.</p>
+<h1 class="h1x" style="font-size: clamp(34px, 3.7vw, 50px) !important; line-height: 1.1 !important; font-weight: 800; letter-spacing: -1.2px">Récupérez les clients <span style="color: #D9431F; -webkit-text-fill-color: #D9431F">qui raccrochent sur votre messagerie.</span></h1>
+<p style="font-size: 20px; line-height: 1.55; color: #4A5568; max-width: 540px">Quand vous êtes sur un chantier, Tarrelo répond à votre place. Cet assistant téléphonique IA note la demande et vous l’envoie par SMS, jour et nuit.</p>
+<div class="ecoute"><button type="button" id="ecouter-appel" aria-pressed="false"><span class="ecoute-i" aria-hidden="true"></span><span class="ecoute-t">Écouter un appel (23 s)</span></button><p>Appel d’exemple&nbsp;: une fuite sous un évier.</p><audio id="audio-appel" src="/assets/exemple-appel.mp3" preload="none"></audio></div>
 <form class="inst-form" id="rappel" style="display: flex; flex-direction: column; gap: 14px; max-width: 480px; background: #FFFFFF; border: 1px solid #E8DFD3; border-radius: 18px; padding: 24px; position: relative; scroll-margin-top: 96px; box-shadow: 0 18px 40px -24px rgba(20,33,61,.35)">
 <div><p style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 800; font-size: 20px; line-height: 1.25">On vous rappelle et on règle tout avec vous</p><p style="font-size: 15px; line-height: 1.5; color: #4A5568; margin-top: 4px">Comptez 10 minutes. Vous n’avez rien à installer.</p></div>
 <label style="font-size: 14px; font-weight: 600">Votre numéro<input name="telephone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" style="display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:12px 14px;min-height:50px;border:1.5px solid #E8DFD3;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:#14213D"></label>
@@ -264,7 +266,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}
 <span style="display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2A9D8F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12l5 5L20 7"></path></svg>14 jours gratuits</span>
 <span style="display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2A9D8F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12l5 5L20 7"></path></svg>Rien n’est prélevé pendant l’essai</span>
 </div>
-<p style="font-size: 15.5px; font-weight: 600"><a href="/demo" style="color: #14213D">Vous voulez d’abord l’écouter ? Entendez-le avec le nom de votre entreprise</a></p>
+<p style="font-size: 15.5px; font-weight: 600"><a href="/demo" style="color: #14213D">Entendez-le avec le nom de votre entreprise</a></p>
 </div>
 
 <div style="display: flex; flex-direction: column; align-items: center; padding: 8px 0 24px">
@@ -320,6 +322,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}
 </div>
 </div>
 </section>
+<section aria-label="Notre étude" style="background: #14213D; padding: 36px 0"><div class="wrap" style="display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap"><p style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 56px; line-height: 1; font-weight: 800; color: #FF8A6E">62&nbsp;%</p><p style="flex: 1 1 320px; font-size: 19px; line-height: 1.5; color: #FFFFFF">des 300 artisans d’Île-de-France que nous avons appelés n’ont pas décroché, pendant leurs horaires d’ouverture. <a href="/etude-joignabilite" style="color: #FFFFFF; text-decoration: underline">Voir l’étude</a></p></div></section>
 <section id="video" aria-labelledby="video-t" style="padding: 80px 0">
 <div class="wrap vid-grid">
 <div data-norv style="position: relative">
@@ -451,5 +454,7 @@ set('appels',A);set('panierTxt',fmt(P));set('taux',T);set('chantiers',Math.round
 <script src="/assets/site.js?v=20261223d" defer></script>
 <script src="/assets/sortie.js?v=3" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5c8d91ca549549fd8a6a05d3352d1778"}'></script><!-- End Cloudflare Web Analytics -->
+<script>(function(){var b=document.getElementById('ecouter-appel'),a=document.getElementById('audio-appel');if(!b||!a)return;var t=b.querySelector('.ecoute-t'),d=t.textContent;function m(on){b.setAttribute('aria-pressed',on);t.textContent=on?'Mettre en pause':d}
+b.addEventListener('click',function(){if(a.paused){a.play().catch(function(){m(false)});try{window.plausible&&window.plausible('ecouter-appel')}catch(e){}}else a.pause()});a.addEventListener('play',function(){m(true)});a.addEventListener('pause',function(){m(false)});a.addEventListener('ended',function(){a.currentTime=0;m(false)})})();</script>
 </body>
 </html>
