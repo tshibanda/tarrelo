@@ -64,6 +64,14 @@
   status = 200
   force = true
 
+# Écoute depuis une visite interne
+[[redirects]]
+  from = "/a/*"
+  query = {interne = ":interne"}
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/a?k=:splat&interne=:interne"
+  status = 200
+  force = true
+
 # Extrait audio personnalisé (servi par n8n)
 [[redirects]]
   from = "/a/*"
