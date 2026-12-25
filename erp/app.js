@@ -31,6 +31,12 @@
   const vide = (t) => '<p class="vide">' + t + '</p>';
   const pastille = (t, c) => '<span class="pas ' + (c || '') + '">' + esc(t) + '</span>';
 
+  // ---- Grand écran : la messagerie prend la forme de l'ERP web (menu, liste, lecture). Les autres rubriques y renvoient vers l'ERP web. ----
+  const large = matchMedia('(min-width:1000px)'), web = () => large.matches && route()[0] === 'mails' && !!lire('session');
+  const ERPWEB = 'https://tarrelo.app.n8n.cloud/webhook/tarrelo/erp';
+  const MENU = [['tdb', '◧', 'Tableau de bord'], ['agenda', '◷', 'Agenda'], ['', '✉', 'Mails'], ['appels', '☏', 'Appels'], ['appeler', '☎', 'À appeler'], ['journal', '⇅', 'Journal d’appels'], ['demos', '▶', 'Démos'], ['clients', '◎', 'Clients'], ['docs', '▤', 'Factures'], ['prospects', '☰', 'Prospects'], ['stats', '◔', 'Statistiques du site'], ['lien', '➜', 'Lien de paiement']];
+  const menuWeb = (n) => '<aside class="menu"><img src="/assets/tarrelo-logo-blanc.png" alt="Tarrelo"><nav aria-label="Menu de l’ERP">' + MENU.map((x) => '<a href="' + (x[0] ? ERPWEB + '#' + x[0] : '#mails" class="on" aria-current="page') + '"><i aria-hidden="true">' + x[1] + '</i>' + x[2] + (!x[0] && n ? '<em>' + n + '</em>' : '') + '</a>').join('') + '</nav></aside>';
+
   let minuteur;
   function dire(t) { const o = $('.toast'); if (o) o.remove(); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.append(d); clearTimeout(minuteur); minuteur = setTimeout(() => d.remove(), 4000); }
 
@@ -47,7 +53,7 @@
     return j;
   }
   async function actualiser() {
-    if (charge || !lire('session')) return;
+    if (charge || !lire('session') || web()) return;
     charge = true; etatMaj();
     try { const j = await api('/api/erpm/donnees'); D = j; ecrire('donnees', j); erreurMaj = ''; api('/api/erp/alertes').then((a) => { alertes = a.alertes; ecrire('alertes', alertes); etatMaj(); if (route()[0] === 'notifications') rendre(); }).catch(() => {}); }
     catch (e) { erreurMaj = e.message; }
@@ -63,7 +69,7 @@
     document.querySelectorAll('.voile,.appel,.plein').forEach((x) => x.remove()); connexion(m);
   }
   function connexion(m) {
-    app.innerHTML = '<div class="conn"><div><img src="/assets/tarrelo-logo-blanc.png" alt="Tarrelo"><h1>Ton ERP</h1><p>Utilise les mêmes identifiants que sur ordinateur.</p><form><label for="u">Identifiant</label><input id="u" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required><label for="m">Mot de passe</label><input id="m" type="password" autocomplete="current-password" required><button class="b">Se connecter</button><p class="err" role="alert">' + esc(m || '') + '</p></form></div></div>';
+    app.innerHTML = '<div class="conn"><div><img src="/assets/tarrelo-logo-blanc.png" alt="Tarrelo"><h1>Ton ERP</h1><p>Utilise tes identifiants ERP habituels.</p><form><label for="u">Identifiant</label><input id="u" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required><label for="m">Mot de passe</label><input id="m" type="password" autocomplete="current-password" required><button class="b">Se connecter</button><p class="err" role="alert">' + esc(m || '') + '</p></form></div></div>';
     $('form').addEventListener('submit', async (e) => {
       e.preventDefault(); const b = $('.b'), er = $('.err'); b.disabled = true; er.textContent = '';
       try {
@@ -86,10 +92,11 @@
     if (m) { history.replaceState(null, '', '#appels'); setTimeout(() => (D ? fiche(Number(m)) : (attendue = Number(m))), 0); }
     const [p, s] = route(), ok = TITRES[p] ? p : 'accueil', sous = !NAV.some((n) => n[0] === ok), y = window.scrollY;
     const nlus = M.dossiers ? (M.dossiers.find((d) => d.r === 'inbox') || {}).u : 0;
-    app.innerHTML = '<header class="tete">' + (sous ? '<a class="ib" href="#plus" style="color:inherit;margin-left:-12px" aria-label="Retour">' + ic('retour') + '</a>' : '') + '<h1>' + TITRES[ok] + '</h1>'
+    document.body.classList.toggle('web', web());
+    app.innerHTML = (web() ? menuWeb(nlus) + '<p class="rien">Choisis un message pour le lire ici.</p>' : '') + '<header class="tete">' + (sous ? '<a class="ib" href="#plus" style="color:inherit;margin-left:-12px" aria-label="Retour">' + ic('retour') + '</a>' : '') + '<h1>' + TITRES[ok] + '</h1>'
       + (ok === 'mails' && lire('boite') ? '<button class="ib" data-a="nouveau" aria-label="Écrire un e-mail">' + ic('ecrire') + '</button>' : '')
-      + '<a class="ib" href="#notifications" style="color:inherit" aria-label="Notifications">' + ic('cloche') + '<span class="pt cl-pt" hidden></span></a><button class="ib" data-a="maj" aria-label="Actualiser" style="margin-right:-10px">' + ic('maj') + '</button></header><main id="c"></main>'
-      + '<nav class="barre" aria-label="Navigation">' + NAV.map((n) => '<a href="#' + n[0] + '" class="' + (n[0] === 'clavier' ? 'cl ' : '') + (n[0] === ok || (n[0] === 'plus' && sous) ? 'on' : '') + '"' + (n[1] ? '' : ' aria-label="Composer un numéro"') + '>' + ic(n[2]) + n[1] + (n[0] === 'mails' && nlus ? '<em>' + (nlus > 99 ? '99+' : nlus) + '</em>' : '') + '</a>').join('') + '</nav>';
+      + '<a class="ib clo" href="#notifications" style="color:inherit" aria-label="Notifications">' + ic('cloche') + '<span class="pt cl-pt" hidden></span></a><button class="ib" data-a="maj" aria-label="Actualiser" style="margin-right:-10px">' + ic('maj') + '</button></header><main id="c"></main>'
+      + (web() ? '' : '<nav class="barre" aria-label="Navigation">' + NAV.map((n) => '<a href="#' + n[0] + '" class="' + (n[0] === 'clavier' ? 'cl ' : '') + (n[0] === ok || (n[0] === 'plus' && sous) ? 'on' : '') + '"' + (n[1] ? '' : ' aria-label="Composer un numéro"') + '>' + ic(n[2]) + n[1] + (n[0] === 'mails' && nlus ? '<em>' + (nlus > 99 ? '99+' : nlus) + '</em>' : '') + '</a>').join('') + '</nav>');
     const c = $('#c');
     if (!D && !['clavier', 'mails', 'plus', 'lien', 'notifications'].includes(ok)) c.innerHTML = erreurMaj ? '<div class="info"><p class="err">' + esc(erreurMaj) + '</p><button class="b" data-a="maj">Réessayer</button></div>' : vide('Chargement de tes données…');
     else VUES[ok](c, s);
@@ -234,7 +241,7 @@
       $('form').addEventListener('submit', async (e) => { e.preventDefault(); const b = $('form .b'); b.disabled = true; b.textContent = 'Vérification…'; try { const r = await api('/api/erp/mail/connecter', { motdepasse: $('#mp').value }); ecrire('boite', r.boite); document.activeElement.blur(); M.fait = false; rendre(); } catch (x) { $('form .err').textContent = x.message; b.disabled = false; b.textContent = 'Relier ma boîte'; } });
       return;
     }
-    c.innerHTML = '<input class="rech" type="search" enterkeyhint="search" placeholder="Rechercher dans ce dossier" aria-label="Rechercher un e-mail" value="' + esc(M.q) + '"><div class="puces">' + (M.dossiers || [{ p: 'INBOX', n: 'INBOX', r: 'inbox' }]).map((d) => '<button data-dossier="' + esc(d.p) + '" class="' + (d.p === M.dossier ? 'on' : '') + '">' + esc(nomDossier(d)) + (d.u && !['trash', 'junk', 'drafts', 'sent'].includes(d.r) ? ' ' + d.u : '') + '</button>').join('') + '</div><div id="lm"></div>';
+    c.innerHTML = (web() ? '<button class="b nouv" data-a="nouveau">' + ic('ecrire') + 'Nouveau message</button>' : '') + '<input class="rech" type="search" enterkeyhint="search" placeholder="Rechercher dans ce dossier" aria-label="Rechercher un e-mail" value="' + esc(M.q) + '"><div class="puces">' + (M.dossiers || [{ p: 'INBOX', n: 'INBOX', r: 'inbox' }]).map((d) => '<button data-dossier="' + esc(d.p) + '" class="' + (d.p === M.dossier ? 'on' : '') + '">' + esc(nomDossier(d)) + (d.u && !['trash', 'junk', 'drafts', 'sent'].includes(d.r) ? ' ' + d.u : '') + '</button>').join('') + '</div><div id="lm"></div>';
     $('.rech').addEventListener('change', (e) => { M.q = e.target.value.trim(); e.target.blur(); M.l = []; chargerMails(); });
     majMails(); if (!M.fait && !M.charge) chargerMails();
   }
@@ -242,14 +249,15 @@
     const z = $('#lm'); if (!z) return;
     const ailleurs = ((M.dossiers || []).find((d) => d.p === M.dossier) || {}).r, sortant = ailleurs === 'sent' || ailleurs === 'drafts';
     z.innerHTML = (M.err ? '<div class="info"><p class="err">' + esc(M.err) + '</p><button class="b s" data-a="majmails">Réessayer</button></div>' : '')
-      + (M.l.length ? '<p style="margin:0 0 10px"><button class="doux" data-a="nonlus" style="min-height:32px;text-decoration:underline">' + (M.nonlus ? 'Afficher tous les messages' : 'Non lus seulement') + '</button></p><div class="liste">' + M.l.map((m) => { const w = sortant ? m.a : m.de; return '<button class="li ml ' + (m.lu ? '' : 'nl') + '" data-mail="' + m.u + '"><span class="pnl"></span><div><h3>' + esc(w.map((x) => x.n || x.a).join(', ') || '(inconnu)') + '</h3><p class="o un">' + esc(m.o || '(sans objet)') + '</p></div><span class="q">' + quand(m.q) + '<br>' + (m.et ? ic('etoile') : '') + (m.pj ? ic('trombone') : '') + (m.rep ? ic('repondre') : '') + '</span></button>'; }).join('') + '</div>' + (M.reste ? '<div class="pile"><button class="b s" data-a="suite"' + (M.charge ? ' disabled' : '') + '>' + (M.charge ? 'Chargement…' : 'Messages plus anciens') + '</button></div>' : '')
+      + (M.l.length ? '<p style="margin:0 0 10px"><button class="doux" data-a="nonlus" style="min-height:32px;text-decoration:underline">' + (M.nonlus ? 'Afficher tous les messages' : 'Non lus seulement') + '</button></p><div class="liste">' + M.l.map((m) => { const w = sortant ? m.a : m.de; return '<button class="li ml ' + (m.lu ? '' : 'nl') + (m.u === choisi ? ' sel' : '') + '" data-mail="' + m.u + '"><span class="pnl"></span><div><h3>' + esc(w.map((x) => x.n || x.a).join(', ') || '(inconnu)') + '</h3><p class="o un">' + esc(m.o || '(sans objet)') + '</p></div><span class="q">' + quand(m.q) + '<br>' + (m.et ? ic('etoile') : '') + (m.pj ? ic('trombone') : '') + (m.rep ? ic('repondre') : '') + '</span></button>'; }).join('') + '</div>' + (M.reste ? '<div class="pile"><button class="b s" data-a="suite"' + (M.charge ? ' disabled' : '') + '>' + (M.charge ? 'Chargement…' : 'Messages plus anciens') + '</button></div>' : '')
         : M.charge || !M.fait ? vide('Chargement des mails…') : M.err ? '' : vide(M.q ? 'Aucun message trouvé.' : M.nonlus ? 'Tout est lu.' : 'Ce dossier est vide.') + (M.nonlus ? '<button class="b s" data-a="nonlus">Afficher tous les messages</button>' : ''));
   }
-  const plein = (cl, html) => { const o = $('.plein.' + cl); if (o) o.remove(); const d = document.createElement('div'); d.className = 'plein ' + cl; d.innerHTML = html; document.body.append(d); history.pushState(null, ''); return d; };
+  const plein = (cl, html) => { const o = $('.plein.' + cl); if (o) o.remove(); const d = document.createElement('div'); d.className = 'plein ' + cl; d.innerHTML = html; document.body.append(d); if (!o) history.pushState(null, ''); return d; };
   const qui = (l) => l.map((x) => (x.n ? x.n + ' <' + x.a + '>' : x.a)).join(', ');
-  let ouvert = null;
+  let ouvert = null, choisi = 0;
   async function ouvrirMail(u) {
     const dossier = M.dossier, barre = (x) => '<header class="tete"><button class="ib" data-a="fermermail" aria-label="Retour" style="margin-left:-12px">' + ic('retour') + '</button><h1></h1>' + x + '</header>';
+    ouvert = null; choisi = u; document.querySelectorAll('.ml').forEach((x) => x.classList.toggle('sel', Number(x.dataset.mail) === u));
     const v = plein('lecture', barre('') + '<main>' + vide('Ouverture…') + '</main>');
     try {
       const m = await api('/api/erp/mail/message', { dossier, uid: u }); if (!v.isConnected) return;
@@ -281,7 +289,8 @@
       if (route()[0] === 'mails') rendre();
     } catch (e) { dire(e.message); }
   }
-  const fermerMail = () => { const v = $('.plein.lecture'); if (v) v.remove(); ouvert = null; };
+  const oublier = () => { ouvert = null; choisi = 0; document.querySelectorAll('.ml.sel').forEach((x) => x.classList.remove('sel')); };
+  const fermerMail = () => { const v = $('.plein.lecture'); if (v) v.remove(); oublier(); };
   const SIGNE = '\n\nL’équipe Tarrelo';
   let R = null;
   function rediger(b) {
@@ -347,7 +356,7 @@
     supprmail() { const d = (M.dossiers || []).find((x) => x.p === ouvert.dossier); if (d && d.r === 'trash') { if (confirm('Supprimer définitivement ce message ?')) agir('supprimer', { definitif: true }); } else agir('supprimer'); },
     plusmail() { const m = ouvert, autres = (M.dossiers || []).filter((d) => d.p !== m.dossier && !['sent', 'drafts'].includes(d.r)); feuille('<div class="pile" style="margin-top:0">' + (m.a.length + m.cc.length > 1 ? '<button class="b s" data-a="repondretous">Répondre à tous</button>' : '') + '<button class="b s" data-a="etoiler">' + (m.et ? 'Retirer l’étoile' : 'Marquer d’une étoile') + '</button><button class="b s" data-a="nonlire">Marquer comme non lu</button></div>' + (autres.length ? '<h2 style="font-size:17px;margin:24px 0 10px">Déplacer vers</h2><div class="liste">' + autres.map((d) => '<button class="li" style="min-height:50px" data-vers="' + esc(d.p) + '"><div>' + esc(nomDossier(d)) + '</div></button>').join('') + '</div>' : '')); },
     etoiler() { agir(ouvert.et ? 'sansetoile' : 'etoile'); }, nonlire() { agir('nonlu'); },
-    fermerecr() { $('.plein.ecr').remove(); if (lire('brouillon')) dire('Brouillon gardé sur ce téléphone'); }, joindre() { $('#rf').click(); }, envoyer,
+    fermerecr() { $('.plein.ecr').remove(); if (lire('brouillon')) dire('Brouillon gardé sur cet appareil'); }, joindre() { $('#rf').click(); }, envoyer,
     activerpush: activerPush, async testpush() { try { const r = await api('/api/erp/push/test'); dire(r.envoyes ? 'Notification envoyée' : 'Aucun téléphone relié : désactive puis réactive.'); } catch (e) { dire(e.message); } }, coupepush: couperPush
   };
   function appelProspect(id) { const p = P(id), a = D.appeler.concat(D.manques).find((x) => x.id === id); if (p) appeler({ id }, p.e, a && a.dire); }
@@ -372,7 +381,7 @@
     if (d.copie) { try { await navigator.clipboard.writeText(d.copie); dire('Lien copié'); } catch (x) { dire('Copie impossible.'); } return; }
     if (d.demosms) return demo('demo_sms', d.demosms, b);
     if (d.demoappel) return demo('demo_appel', d.demoappel, b);
-    if (d.dossier) { M.dossier = d.dossier; M.l = []; M.q = ''; M.nonlus = false; M.fait = false; return rendre(); }
+    if (d.dossier) { fermerMail(); M.dossier = d.dossier; M.l = []; M.q = ''; M.nonlus = false; M.fait = false; return rendre(); }
     if (d.mail) return ouvrirMail(Number(d.mail));
     if (d.vers) return agir('deplacer', { vers: d.vers });
     if (d.otepj) { R.pj.splice(Number(d.otepj), 1); return majPj(); }
@@ -380,9 +389,12 @@
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const v = $('.voile'); if (v) v.remove(); } });
   // Bouton retour du téléphone : ferme d'abord ce qui est ouvert par-dessus
-  window.addEventListener('popstate', () => { const l = document.querySelectorAll('.plein,.voile'), x = l[l.length - 1]; if (x) { x.remove(); if (x.classList.contains('lecture')) ouvert = null; } });
-  window.addEventListener('hashchange', () => { document.querySelectorAll('.voile,.plein').forEach((x) => x.remove()); rendre(); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && lire('session')) { if (!D || Date.now() - D.maj > 3e5) actualiser(); if (route()[0] === 'mails' && lire('boite') && !$('.plein')) chargerMails(); } });
+  window.addEventListener('popstate', () => { const l = document.querySelectorAll('.plein,.voile'), x = l[l.length - 1]; if (x) { x.remove(); if (x.classList.contains('lecture')) oublier(); } });
+  window.addEventListener('hashchange', () => { document.querySelectorAll('.voile,.plein').forEach((x) => x.remove()); oublier(); rendre(); if (!D) actualiser(); });
+  large.addEventListener('change', () => { if (route()[0] !== 'mails' || !lire('session')) return; rendre(); if (!D) actualiser(); });
+  // Nouveaux messages : toutes les 3 minutes sur ordinateur, page visible et liste non dépliée
+  setInterval(() => { if (web() && lire('boite') && !document.hidden && !M.charge && !M.page && !$('.plein.ecr') && !saisieEnCours()) chargerMails(); }, 18e4);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && lire('session')) { if (!D || Date.now() - D.maj > 3e5) actualiser(); if (route()[0] === 'mails' && lire('boite') && !M.page && (web() ? !$('.plein.ecr') : !$('.plein'))) chargerMails(); } });
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/erp/sw.js', { scope: '/erp/' }).catch(() => {}); navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'alerte') actualiser(); else if (e.data && e.data.aller) { const h = new URL(e.data.aller).hash; if (h) location.hash = h; } }); }
   rendre(); actualiser();
 })();
