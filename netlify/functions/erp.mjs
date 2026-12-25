@@ -219,7 +219,7 @@ async function pousser(n) {
 }
 const lienInterne = (u) => (/^\/erp\/(#[a-z0-9=&/-]*)?$/i.test(String(u || '')) ? String(u) : '/erp/');
 
-export default async (req) => {
+const traiter = async (req) => {
   const chemin = new URL(req.url).pathname.replace(/^\/api\/erp\//, '');
   if (req.method !== 'POST') return refus('Méthode non autorisée.', 405);
 
@@ -276,6 +276,14 @@ export default async (req) => {
     } catch (e) { return erreurMail(e); }
   }
   return refus('Inconnu.', 404);
+};
+
+// L'ERP web est une page n8n isolée : le navigateur annonce l'origine « null ». Sans cookie, l'accès repose uniquement sur la session signée en en-tête.
+export default async (req) => {
+  const integre = req.headers.get('origin') === 'null';
+  const r = req.method === 'OPTIONS' ? new Response(null, { status: 204 }) : await traiter(req);
+  if (integre) Object.entries({ 'access-control-allow-origin': 'null', 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type, x-erp-session, x-erp-boite', 'access-control-max-age': '86400', vary: 'Origin' }).forEach(([k, v]) => r.headers.set(k, v));
+  return r;
 };
 
 export const config = { path: '/api/erp/*' };
