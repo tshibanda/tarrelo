@@ -39,7 +39,7 @@
       w.setAttribute('agent-id', AGENT);
       w.setAttribute('variant', 'expanded');
       w.setAttribute('override-language', 'fr');
-      w.setAttribute('override-prompt', j.prompt);
+      w.setAttribute('override-prompt', j.prompt + '\n\nFLUIDITÉ. Réponds tout de suite : commence par une réaction très courte et variée (« D’accord… », « Très bien… », « Je comprends… »), puis une phrase utile. Si tu viens de dire « hmm » ou « alors », ne le répète pas, enchaîne. L’écoute reste prioritaire : ne coupe jamais la parole.');
       w.setAttribute('override-first-message', j.accueil);
       if (j.voix) w.setAttribute('override-voice-id', j.voix);
       w.setAttribute('dynamic-variables', JSON.stringify({ demo_id: String(j.id) }));
