@@ -39,7 +39,7 @@
       w.setAttribute('agent-id', AGENT);
       w.setAttribute('variant', 'expanded');
       w.setAttribute('override-language', 'fr');
-      w.setAttribute('override-prompt', j.prompt + '\n\nFLUIDITÉ. Réponds tout de suite : commence par une réaction très courte et variée (« D’accord… », « Très bien… », « Je comprends… »), puis une phrase utile. Si tu viens de dire « hmm » ou « alors », ne le répète pas, enchaîne. L’écoute reste prioritaire : ne coupe jamais la parole.');
+      w.setAttribute('override-prompt', j.prompt + '\n\nFLUIDITÉ ET NATUREL. Parle comme une vraie personne au téléphone : phrases courtes, mots simples, ton vivant, jamais récité. Va droit à la réponse. Une petite réaction (« ah oui », « je vois », « pas de souci ») seulement quand elle vient naturellement : ne commence pas chaque phrase par « d’accord » ou « très bien », et ne répète pas le nom de la personne à chaque fois. Une seule question à la fois. Si tu viens de dire « hmm », enchaîne. L’écoute reste prioritaire : ne coupe jamais la parole.');
       w.setAttribute('override-first-message', j.accueil);
       if (j.voix) w.setAttribute('override-voice-id', j.voix);
       w.setAttribute('dynamic-variables', JSON.stringify({ demo_id: String(j.id) }));
