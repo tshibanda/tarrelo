@@ -94,6 +94,20 @@
   status = 200
   force = true
 
+# ERP mobile (tarrelo.com/erp) : données et actions servies par n8n (la messagerie et le push : netlify/functions/erp.mjs)
+[[redirects]]
+  from = "/api/erpm/*"
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/erpm/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/erp/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
 # Désinscription des e-mails sous le domaine tarrelo.com
 [[redirects]]
   from = "/desinscription"
