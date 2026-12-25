@@ -302,7 +302,7 @@
       if (!d.consent) { msg.textContent = 'Cochez la case pour que nous puissions vous rappeler.'; return; }
       btn.disabled = true; msg.textContent = 'Envoi…';
       fetch('https://tarrelo.app.n8n.cloud/webhook/tarrelo/installation', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
-        .then(function () { f.innerHTML = '<p style="font-size:18px;font-weight:700;margin:0">Merci, c’est noté !</p><p style="margin:8px 0 0">Notre assistant Nicolas vous rappelle dans les 5 minutes, entre 8h et 21h, depuis le 09 78 46 63 69. La nuit, il vous rappelle dès 8h.</p>'; try { tarreloTrack('installation_demandee'); } catch (x) {} })
+        .then(function () { f.innerHTML = '<p style="font-size:18px;font-weight:700;margin:0">Merci, c’est noté !</p><p style="margin:8px 0 0">Notre assistant Nicolas vous rappelle dans les 5 minutes, de jour comme de nuit, depuis le 09 78 46 63 69.</p>'; try { tarreloTrack('installation_demandee'); } catch (x) {} })
         .catch(function () { btn.disabled = false; msg.textContent = 'Un souci réseau : réessayez ou appelez le 09 78 46 63 69.'; });
     });
   });
