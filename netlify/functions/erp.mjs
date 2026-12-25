@@ -2,6 +2,7 @@
 // Aucun secret dans ce fichier : les sessions et les alertes sont signées par n8n (clé privée côté n8n, clé publique ici).
 // Le mot de passe de la boîte est chiffré : la clé reste ici (Netlify Blobs), le texte chiffré reste sur le téléphone.
 import crypto from 'node:crypto';
+import tls from 'node:tls';
 import { getStore } from '@netlify/blobs';
 import { ImapFlow } from 'imapflow';
 import nodemailer from 'nodemailer';
@@ -243,6 +244,11 @@ export default async (req) => {
 
   if (chemin.startsWith('mail/')) {
     const quoi = chemin.slice(5);
+    // Diagnostic : les serveurs IONOS répondent-ils ? (sans identifiant)
+    if (quoi === 'etat') {
+      const joindre = ({ host, port }) => new Promise((k) => { const t = tls.connect({ host, port, servername: host, timeout: 6000 }, () => {}); const fin = (x) => { t.destroy(); k(x); }; t.once('data', (d) => fin(d.toString().slice(0, 40).trim())); t.once('error', (e) => fin('erreur ' + e.code)); t.once('timeout', () => fin('délai dépassé')); });
+      return json({ ok: true, imap: await joindre(IMAP), smtp: await joindre(SMTP) });
+    }
     try {
       if (quoi === 'connecter') {
         const p = String(b.motdepasse || '');
