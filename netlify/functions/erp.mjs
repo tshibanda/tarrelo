@@ -137,6 +137,17 @@ const MAIL = {
 };
 
 const ech = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Charte des e-mails Tarrelo (même gabarit que les envois n8n), avec le logo exact du site
+const POLICE = "font-family:'Plus Jakarta Sans',-apple-system,Segoe UI,Arial,Helvetica,sans-serif";
+const lienPied = (h, t) => '<a href="' + h + '" style="color:#B83A1E;text-decoration:none">' + t + '</a>';
+const gabarit = (corps, suite) => '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head><body style="margin:0;padding:0;background:#F3E9DD">'
+  + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8F1;background-image:linear-gradient(180deg,#FFF8F1,#F3E9DD);padding:32px 12px"><tr><td align="center">'
+  + '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFFFF;border:1px solid #EADFD2;border-radius:20px;overflow:hidden">'
+  + '<tr><td style="background:#14213D;background-image:linear-gradient(135deg,#14213D,#2A3B66);padding:24px 30px"><a href="https://tarrelo.com" style="text-decoration:none;display:inline-block"><img src="https://tarrelo.com/assets/tarrelo-logo-blanc.png" width="150" alt="tarrelo" style="display:block;border:0;outline:none;width:150px;height:auto;color:#FFFFFF;font-size:24px;font-weight:800"></a></td></tr>'
+  + '<tr><td style="height:4px;background:#FF6B4A;background-image:linear-gradient(90deg,#FF6B4A,#FFB199);font-size:0;line-height:0">&nbsp;</td></tr>'
+  + '<tr><td style="padding:32px 30px 26px;' + POLICE + ';color:#14213D;font-size:15px;line-height:1.7;word-break:break-word">' + corps + suite + '</td></tr>'
+  + '<tr><td style="padding:18px 30px;background:#FFF8F1;border-top:1px solid #EADFD2;' + POLICE + ';color:#4A5568;font-size:12px;line-height:1.6">Tarrelo · Le standard téléphonique IA des artisans et PME<br>' + lienPied('mailto:contact@tarrelo.com', 'contact@tarrelo.com') + ' · ' + lienPied('tel:+33978466369', '09 78 46 63 69') + ' · ' + lienPied('https://tarrelo.com', 'tarrelo.com') + '</td></tr>'
+  + '</table></td></tr></table></body></html>';
 async function envoyer(pass, b) {
   const dest = (v) => String(v || '').split(/[,;\n]/).map((x) => x.trim()).filter(Boolean);
   const to = dest(b.a), cc = dest(b.cc), bcc = dest(b.cci);
@@ -145,11 +156,11 @@ async function envoyer(pass, b) {
   const faux = [...to, ...cc, ...bcc].find((x) => !bon(x));
   if (faux) return refus('Adresse invalide : ' + faux.slice(0, 80));
   const texte = String(b.texte || ''), cite = String(b.cite || '');
-  const para = (t) => ech(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1">$1</a>').replace(/\n/g, '<br>');
+  const para = (t) => ech(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#B83A1E;font-weight:700">$1</a>').replace(/\n/g, '<br>');
   const msg = {
     from: { name: 'Tarrelo', address: BOITE }, to, cc, bcc, subject: String(b.objet || '').replace(/[\r\n]+/g, ' ').slice(0, 300),
-    text: texte + (cite ? '\n\n' + (b.intro ? b.intro + '\n' : '') + cite.replace(/^/gm, '> ') : ''),
-    html: '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#14213D">' + para(texte) + (cite ? '<br><br><div style="color:#4A5568">' + para(String(b.intro || '')) + '</div><blockquote style="margin:8px 0 0;padding-left:12px;border-left:3px solid #E8DFD3;color:#4A5568">' + para(cite) + '</blockquote>' : '') + '</div>',
+    text: texte + '\n\nTarrelo · 09 78 46 63 69 · contact@tarrelo.com · https://tarrelo.com' + (cite ? '\n\n' + (b.intro ? b.intro + '\n' : '') + cite.replace(/^/gm, '> ') : ''),
+    html: gabarit(para(texte), cite ? '<div style="margin-top:26px;padding-top:16px;border-top:1px solid #EADFD2;color:#4A5568;font-size:13.5px"><p style="margin:0 0 8px">' + para(String(b.intro || '')) + '</p><blockquote style="margin:0;padding-left:12px;border-left:3px solid #EADFD2">' + para(cite) + '</blockquote></div>' : ''),
     messageId: '<' + crypto.randomUUID() + '@tarrelo.com>', date: new Date(),
     attachments: [].concat(b.pj || []).slice(0, 10).map((p) => ({ filename: String(p.n || 'fichier').slice(0, 120), content: Buffer.from(String(p.c || ''), 'base64'), contentType: String(p.t || 'application/octet-stream') })),
   };
