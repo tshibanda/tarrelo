@@ -177,7 +177,7 @@ NEW['climatisation'] = dict(
   questions=['Quelle est la marque et le modèle de votre équipement ?', 'Est-ce une climatisation, une pompe à chaleur air-air ou air-eau ?', 'Un code erreur s’affiche-t-il ?', 'Depuis quand le problème est-il apparu ?', 'L’équipement est-il sous garantie ou sous contrat d’entretien ?', 'Y a-t-il une personne fragile dans le logement ?'],
   urgences=['Plus de chauffage avec une personne fragile en hiver', 'Climatisation à l’arrêt avec une personne fragile en canicule', 'Local professionnel ou salle informatique sans refroidissement', 'Fuite d’eau importante sur l’unité'],
   saison='Les vagues de chaleur et les grands froids créent des pics d’appels très courts et très intenses. L’assistant les absorbe sans saturer, et vous traitez les demandes dans l’ordre de priorité.',
-  faq=[('Connaît-il les marques que j’installe ?', 'Il connaît celles que vous lui indiquez et peut le dire au client, sans jamais inventer.'), ('Peut-il parler des aides financières ?', 'Non, il ne promet aucune aide : il note la question et vous laisse y répondre.'), ('Combien ça coûte ?', 'Standard à 69 €/mois, Premium à 89 €/mois, 14 jours d’essai gratuit, sans engagement (carte demandée).')],
+  faq=[('Connaît-il les marques que j’installe ?', 'Il connaît celles que vous lui indiquez et peut le dire au client, sans jamais inventer.'), ('Peut-il parler des aides financières ?', 'Non, il ne promet aucune aide : il note la question et vous laisse y répondre.'), ('Combien ça coûte ?', 'Standard à 69 €/mois, Premium à 99 €/mois, 14 jours d’essai gratuit, sans engagement (carte demandée).')],
 )
 NEW['menuisiers'] = dict(
   sing='menuisier', plur='menuisiers', menu='Menuisiers',
@@ -193,7 +193,7 @@ NEW['menuisiers'] = dict(
   questions=['Quel type d’ouvrage : fenêtres, portes, volets, agencement ?', 'Combien d’éléments, et quelles dimensions approximatives ?', 'Quel matériau souhaitez-vous ?', 'S’agit-il d’une rénovation ou d’une construction neuve ?', 'Êtes-vous en maison ou en appartement, et à quel étage ?', 'Pour quand souhaitez-vous les travaux ?'],
   urgences=['Porte d’entrée qui ne ferme plus', 'Fenêtre cassée après une effraction', 'Vitre brisée par les intempéries', 'Chantier en cours avec une question bloquante'],
   saison='Les projets de rénovation se décident souvent au printemps et à la rentrée, et les demandes arrivent pendant que vous êtes en pose. L’assistant recueille les informations nécessaires à la prise de cotes, et vous rappelez avec un dossier clair.',
-  faq=[('Peut-il prendre une demande de devis complète ?', 'Oui : type d’ouvrage, matériau, nombre, dimensions approximatives, logement et délai.'), ('Annonce-t-il des prix ?', 'Seulement ceux que vous lui donnez. Sinon, il propose un rendez-vous de prise de cotes.'), ('Combien ça coûte ?', 'Standard à 69 €/mois, Premium à 89 €/mois, 14 jours d’essai gratuit, sans engagement (carte demandée).')],
+  faq=[('Peut-il prendre une demande de devis complète ?', 'Oui : type d’ouvrage, matériau, nombre, dimensions approximatives, logement et délai.'), ('Annonce-t-il des prix ?', 'Seulement ceux que vous lui donnez. Sinon, il propose un rendez-vous de prise de cotes.'), ('Combien ça coûte ?', 'Standard à 69 €/mois, Premium à 99 €/mois, 14 jours d’essai gratuit, sans engagement (carte demandée).')],
 )
 NEW['paysagistes'] = dict(
   sing='paysagiste', plur='paysagistes', menu='Paysagistes',
@@ -209,7 +209,7 @@ NEW['paysagistes'] = dict(
   questions=['Quelle prestation souhaitez-vous : entretien, taille, élagage, création ?', 'Quelle surface approximative ?', 'L’accès permet-il de passer avec du matériel ?', 'Faut-il évacuer les déchets verts ?', 'Ponctuel ou entretien régulier ?', 'Quelle est l’adresse du terrain ?'],
   urgences=['Arbre tombé ou menaçant de tomber', 'Branches sur une ligne électrique (orientation vers le gestionnaire du réseau)', 'Accès bloqué après une tempête', 'Client professionnel avec un événement daté'],
   saison='Le printemps concentre l’essentiel des demandes, puis l’automne avec les tailles et l’élagage. L’assistant prend toutes les demandes pendant que vous travaillez, et vous les traitez quand vous posez vos outils.',
-  faq=[('Peut-il proposer des contrats d’entretien ?', 'Il recueille la fréquence et les prestations souhaitées, et vous transmet la demande pour votre proposition.'), ('Sait-il ce que je ne fais pas ?', 'Oui, si vous le lui indiquez : il le dit poliment au client, sans perdre votre temps.'), ('Combien ça coûte ?', 'Standard à 69 €/mois, Premium à 89 €/mois, 14 jours d’essai gratuit, sans engagement (carte demandée).')],
+  faq=[('Peut-il proposer des contrats d’entretien ?', 'Il recueille la fréquence et les prestations souhaitées, et vous transmet la demande pour votre proposition.'), ('Sait-il ce que je ne fais pas ?', 'Oui, si vous le lui indiquez : il le dit poliment au client, sans perdre votre temps.'), ('Combien ça coûte ?', 'Standard à 69 €/mois, Premium à 99 €/mois, 14 jours d’essai gratuit, sans engagement (carte demandée).')],
 )
 NEW['demenageurs'] = dict(
   sing='déménageur', plur='déménageurs', menu='Déménageurs',
@@ -225,7 +225,7 @@ NEW['demenageurs'] = dict(
   questions=['Quelles sont les villes de départ et d’arrivée ?', 'Combien de pièces, ou quel volume estimé ?', 'À quel étage, avec ou sans ascenseur, au départ et à l’arrivée ?', 'Le camion peut-il stationner près de l’entrée ?', 'Avez-vous des objets lourds ou fragiles ?', 'Quelle date souhaitez-vous, et êtes-vous flexible ?'],
   urgences=['Déménagement du jour avec un imprévu', 'Équipe bloquée sur place sans accès', 'Client qui change de date à court terme', 'Client professionnel avec un déménagement de bureaux'],
   saison='Les fins de mois et l’été concentrent les déménagements, et les demandes de devis arrivent en même temps que vos équipes sont sur le terrain. L’assistant ne laisse passer aucune demande.',
-  faq=[('Peut-il estimer un volume ?', 'Il recueille le nombre de pièces et les meubles principaux, mais ne donne aucun prix que vous n’avez pas validé.'), ('Peut-il proposer une visite ?', 'Oui, selon les créneaux et les règles que vous lui donnez.'), ('Combien ça coûte ?', 'Standard à 69 €/mois, Premium à 89 €/mois, 14 jours d’essai gratuit, sans engagement (carte demandée).')],
+  faq=[('Peut-il estimer un volume ?', 'Il recueille le nombre de pièces et les meubles principaux, mais ne donne aucun prix que vous n’avez pas validé.'), ('Peut-il proposer une visite ?', 'Oui, selon les créneaux et les règles que vous lui donnez.'), ('Combien ça coûte ?', 'Standard à 69 €/mois, Premium à 99 €/mois, 14 jours d’essai gratuit, sans engagement (carte demandée).')],
 )
 NEW['nettoyage'] = dict(
   sing='entreprise de nettoyage', plur='entreprises de nettoyage', menu='Entreprises de nettoyage',
@@ -241,5 +241,5 @@ NEW['nettoyage'] = dict(
   questions=['Quel type de locaux : bureaux, copropriété, commerce, logement ?', 'Quelle surface approximative ?', 'Quelle fréquence souhaitez-vous ?', 'Quels horaires sont possibles pour intervenir ?', 'Êtes-vous un particulier, une entreprise ou un syndic ?', 'Pour quand avez-vous besoin de l’intervention ?'],
   urgences=['Site client sans agent le jour même', 'Dégât des eaux ou sinistre à nettoyer', 'Livraison de chantier imminente', 'Client professionnel mécontent'],
   saison='Les demandes de fin de chantier, de rentrée et de grand ménage de printemps s’ajoutent à vos contrats réguliers. L’assistant les note toutes et vous laisse organiser vos équipes.',
-  faq=[('Peut-il distinguer un particulier d’un syndic ?', 'Oui, il pose la question et adapte les informations qu’il recueille.'), ('Peut-il annoncer un tarif ?', 'Seulement ceux que vous lui donnez. Sinon, il propose une visite de chiffrage.'), ('Combien ça coûte ?', 'Standard à 69 €/mois, Premium à 89 €/mois, 14 jours d’essai gratuit, sans engagement (carte demandée).')],
+  faq=[('Peut-il distinguer un particulier d’un syndic ?', 'Oui, il pose la question et adapte les informations qu’il recueille.'), ('Peut-il annoncer un tarif ?', 'Seulement ceux que vous lui donnez. Sinon, il propose une visite de chiffrage.'), ('Combien ça coûte ?', 'Standard à 69 €/mois, Premium à 99 €/mois, 14 jours d’essai gratuit, sans engagement (carte demandée).')],
 )

@@ -26,7 +26,7 @@ ARTICLES = [
 <h2>Ce qu'il ne fait pas (et ne doit pas faire)</h2>
 <p>Un assistant sérieux ne remplace pas votre expertise. Il ne pose pas de diagnostic technique, ne donne pas de prix ferme à votre place et ne promet rien que vous ne lui avez pas confié. Il annonce aussi clairement qu'il est un assistant virtuel : c'est une question de transparence vis-à-vis de vos clients.</p>
 <h2>Combien ça coûte ?</h2>
-<p>Les offres du marché vont de quelques dizaines d'euros par mois pour un assistant simple à plusieurs centaines pour un secrétariat humain externalisé. Chez Tarrelo, l'offre Standard est à 69 € par mois et la Premium à 89 € par mois, sans engagement. Comparez toujours avec le coût d'un appel manqué : notre <a href="/calculateur">calculateur de pertes</a> vous donne une estimation en 30 secondes.</p>
+<p>Les offres du marché vont de quelques dizaines d'euros par mois pour un assistant simple à plusieurs centaines pour un secrétariat humain externalisé. Chez Tarrelo, l'offre Standard est à 69 € par mois et la Premium à 99 € par mois, sans engagement. Comparez toujours avec le coût d'un appel manqué : notre <a href="/calculateur">calculateur de pertes</a> vous donne une estimation en 30 secondes.</p>
 <table><tr><th>Solution</th><th>Disponibilité</th><th>Ce que vous recevez</th></tr>
 <tr><td>Répondeur classique</td><td>24 h/24</td><td>Un message vocal, quand le client en laisse un</td></tr>
 <tr><td>Secrétariat humain</td><td>Heures ouvrées le plus souvent</td><td>Un message noté par une personne</td></tr>

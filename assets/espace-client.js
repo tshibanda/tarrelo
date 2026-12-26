@@ -4,7 +4,7 @@
   var API = 'https://tarrelo.app.n8n.cloud/webhook/tarrelo/';
   var KEY = 'tarrelo_ec';
   var D = null, T = null, DEMO = false;
-  var PRIX = { standard: 6900, premium: 8900 };
+  var PRIX = { standard: 6900, premium: 9900 };
   var PREM = ['Écoute des enregistrements et transcriptions', 'Récaps par e-mail', 'Dossiers clients et commandes', 'Synchronisation avec votre agenda', 'Voix personnalisée (timbre, ton, débit)', 'Appels sortants', 'Statistiques détaillées', 'Support sous 24 h ouvrées'];
 
   // ---------- Utilitaires ----------
@@ -214,7 +214,8 @@
     var P = PREM;
     return '<ul class="feat">' + S.map(function (x) { return '<li>' + x + '</li>'; }).join('') + P.map(function (x) { return '<li' + (p === 'premium' ? '' : ' class="no"') + '>' + x + '</li>'; }).join('') + '</ul>';
   }
-  function prixNet(f) { var ab = D.abonnement || {}; return Math.max(0, PRIX[f] - (ab.remise || 0)); }
+  function prixBase(f) { var ab = D.abonnement || {}; return (ab.formule === f && ab.prix_base) || PRIX[f]; }
+  function prixNet(f) { var ab = D.abonnement || {}; return Math.max(0, prixBase(f) - (ab.remise || 0)); }
   function paneAbonnement() {
     var ab = D.abonnement;
     if (!ab) return '<section class="pane" id="p-abonnement">' + head('Abonnement') + '<div class="card">' + vide('Aucun abonnement actif', 'Choisissez une formule sur <a href="/tarifs">la page Tarifs</a>, ou appelez-nous au 09 78 46 63 69.') + '</div></section>';
@@ -225,7 +226,7 @@
     var card = function (f) {
       var isCur = f === cur, nom = f === 'premium' ? 'Premium' : 'Standard';
       var btn = isCur ? '<span class="bd ok">Votre formule actuelle</span>' : (f === 'premium' ? '<button class="b" data-act="upgrade">Passer en Premium</button>' : '<button class="b ghost" data-act="downgrade">Passer en Standard</button>');
-      return '<div class="pc2' + (isCur ? ' cur' : '') + '">' + (f === 'premium' ? '<span class="bd pr">Le plus complet</span>' : '<span class="bd">L’essentiel</span>') + '<div style="font-weight:800;font-size:18px;margin-top:6px">' + nom + '</div><div class="px">' + euro(prixNet(f)) + ' <small>/mois</small></div>' + (ab.remise ? '<div class="m">au lieu de ' + euro(PRIX[f]) + ' · ' + esc(ab.remise_nom || 'remise') + '</div>' : '<div class="m">sans engagement</div>') + feats(f) + '<div class="go">' + btn + '</div></div>';
+      return '<div class="pc2' + (isCur ? ' cur' : '') + '">' + (f === 'premium' ? '<span class="bd pr">Le plus complet</span>' : '<span class="bd">L’essentiel</span>') + '<div style="font-weight:800;font-size:18px;margin-top:6px">' + nom + '</div><div class="px">' + euro(prixNet(f)) + ' <small>/mois</small></div>' + (ab.remise ? '<div class="m">au lieu de ' + euro(prixBase(f)) + ' · ' + esc(ab.remise_nom || 'remise') + '</div>' : '<div class="m">sans engagement</div>') + feats(f) + '<div class="go">' + btn + '</div></div>';
     };
     return '<section class="pane" id="p-abonnement">' + head('Abonnement', 'Gérez votre formule en toute autonomie : changement immédiat, sans engagement.', '<button class="b ghost" data-act="portail">Moyen de paiement</button>')
       + alerte

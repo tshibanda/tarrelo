@@ -16,7 +16,7 @@ d = dict(
   questions=['Quelle pièce, et s’agit-il du sol, des murs ou des deux ?', 'Quelle surface approximative ?', 'Faut-il déposer l’ancien revêtement ?', 'Avez-vous déjà choisi vos carreaux, et quel format ?', 'Êtes-vous en maison ou en appartement, et à quel étage ?', 'Pour quand souhaitez-vous les travaux ?'],
   urgences=['Infiltration sous une douche ou un carrelage', 'Carrelage décollé ou cassé présentant un danger', 'Chantier en cours avec une question bloquante', 'Remise en état urgente avant une location ou une vente'],
   saison='Les projets de salle de bains et de terrasse se décident souvent au printemps et à la rentrée, et les appels arrivent pendant que vous êtes en pose. L’assistant recueille tout ce qu’il faut pour le métré, et vous rappelez avec un dossier clair.',
-  faq=[('Peut-il prendre une demande de devis complète ?', 'Oui : pièce, surface, sol ou murs, dépose, format des carreaux, logement et délai.'), ('Annonce-t-il des prix ?', 'Seulement ceux que vous lui donnez. Sinon, il propose un rendez-vous de métré.'), ('Combien ça coûte ?', 'Standard à 69 €/mois, Premium à 89 €/mois, 14 jours d’essai gratuit, sans engagement (carte demandée).')],
+  faq=[('Peut-il prendre une demande de devis complète ?', 'Oui : pièce, surface, sol ou murs, dépose, format des carreaux, logement et délai.'), ('Annonce-t-il des prix ?', 'Seulement ceux que vous lui donnez. Sinon, il propose un rendez-vous de métré.'), ('Combien ça coûte ?', 'Standard à 69 €/mois, Premium à 99 €/mois, 14 jours d’essai gratuit, sans engagement (carte demandée).')],
 )
 new_page('carreleurs', d)
 dd = '<a href="/carreleurs">Carreleurs</a>'
