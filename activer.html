@@ -29,6 +29,10 @@ ol{padding-left:22px;margin:14px 0 0}li+li{margin-top:12px}
 .m{color:#4A5568;font-size:15px}
 .etat{display:grid;gap:10px;margin-top:14px}.etat div{background:#FFF8F1;border-radius:12px;padding:12px 14px}
 summary{cursor:pointer;font-weight:700;padding:4px 0}
+select{width:100%;box-sizing:border-box;margin-top:14px;min-height:54px;padding:12px 14px;border:2px solid #14213D;border-radius:12px;background:#fff;color:#14213D;font:600 17px/1.3 Inter,system-ui,sans-serif}select:focus-visible{outline:3px solid #FF6B4A;outline-offset:2px}
+.ok{background:#E3F4F1;border-radius:12px;padding:14px;font-weight:700}.non{background:#FFF1EC;border-radius:12px;padding:14px}
+.msg{background:#FFF8F1;border-radius:12px;padding:14px;margin:12px 0;user-select:all;-webkit-user-select:all}
+.btn.copie{margin-top:10px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -38,14 +42,35 @@ summary{cursor:pointer;font-weight:700;padding:4px 0}
 <h1>Reliez votre téléphone à votre assistant</h1>
 <p class="lead">Une seule fois, en une minute. Vous gardez votre numéro.</p>
 
-<section class="card main" id="avec" hidden>
-<h2>À faire sur le téléphone que vos clients appellent</h2>
-<ol>
-<li><strong>Copiez ce code.</strong><span class="code" id="code"></span><button class="btn" id="copier" type="button">Copier le code</button><a class="btn sec" id="ouvrir" href="#" hidden>Ouvrir le clavier avec le code</a></li>
-<li id="etape2"><strong>Ouvrez l’application Téléphone</strong>, puis « Clavier ». Collez le code : appuyez un instant sur la zone du numéro, puis « Coller ». Vous pouvez aussi le taper.</li>
-<li><strong>Appuyez sur le bouton vert</strong>, comme pour appeler. Un message confirme que le renvoi est activé.</li>
-</ol>
+<div id="avec" hidden>
+<section class="card main">
+<h2><label for="op">Votre opérateur</label></h2>
+<p>Celui de la ligne que vos clients appellent. Chaque opérateur a ses propres codes.</p>
+<select id="op">
+<option value="">Choisissez votre opérateur</option>
+<option value="orange">Orange</option><option value="sosh">Sosh</option><option value="sfr">SFR</option><option value="red">RED by SFR</option><option value="bouygues">Bouygues Telecom</option><option value="byou">B&amp;You</option><option value="free">Free Mobile</option><option value="autre">Autre opérateur mobile</option><option value="fixe">Ligne fixe ou box</option><option value="internet">Ligne par Internet (OVH, Ringover, Zadarma…)</option>
+</select>
+<p class="m">Selon votre forfait, votre opérateur peut facturer les appels renvoyés.</p>
 </section>
+
+<section class="card main" id="etapes" hidden aria-live="polite">
+<h2 id="titre"></h2>
+<ol id="liste"></ol>
+</section>
+
+<section class="card" id="verif" hidden>
+<h2>Vérifiez que ça marche</h2>
+<p>Appuyez sur le bouton, puis appelez <strong>votre numéro habituel</strong> depuis un autre téléphone. Laissez sonner sans décrocher, dites un mot à l’assistant, puis raccrochez.</p>
+<p><button class="btn sec" id="tester" type="button">Je lance le test</button></p>
+<p id="etat" role="status" hidden></p>
+</section>
+
+<section class="card" id="echec" hidden>
+<h2>Ça n’a pas marché ?</h2>
+<p><button class="btn sec" id="rate" type="button">Le code est refusé</button></p>
+<div id="secours" hidden></div>
+</section>
+</div>
 
 <section class="card main" id="sans" hidden>
 <h2>Votre code est dans le SMS que nous vous avons envoyé</h2>
@@ -59,43 +84,113 @@ summary{cursor:pointer;font-weight:700;padding:4px 0}
 </section>
 
 <section class="card">
-<h2>Vérifiez que ça marche</h2>
-<p>Appelez votre numéro depuis un autre téléphone et laissez sonner. Votre assistant doit répondre au bout d’une vingtaine de secondes.</p>
-</section>
-
-<section class="card">
-<details><summary>Arrêter l’assistant</summary><p>Tapez ce code, puis le bouton vert :</p><span class="code">##004#</span><p class="m">Si votre messagerie ne revient pas toute seule, votre opérateur la réactive sur demande.</p></details>
-</section>
-<section class="card" id="fixe" hidden>
-<details><summary>Ma ligne est un fixe ou une box</summary><p>Le code est différent. Décrochez, puis composez :</p><span class="code" id="codefixe"></span><p>Sur une Freebox :</p><span class="code" id="codefree"></span><p>Pour arrêter :</p><span class="code">#61#</span><p class="m">Certains opérateurs passent plutôt par l’espace client de la box, et l’appel renvoyé peut être facturé. Un doute ? Appelez-nous, on le fait avec vous.</p></details>
-</section>
-<section class="card" id="voip" hidden>
-<details><summary>Ma ligne passe par Internet (OVH, Ringover, Zadarma…)</summary><p>Ces lignes n’acceptent pas toujours les codes. Le renvoi se règle dans votre compte chez l’opérateur : cherchez « Renvoi d’appel », choisissez « en cas de non-réponse », puis indiquez ce numéro :</p><span class="code" id="numvoip"></span><p class="m">Les minutes renvoyées peuvent être facturées par votre opérateur. Appelez-nous si vous ne trouvez pas le réglage.</p></details>
+<details><summary>Arrêter l’assistant</summary><div id="stop"><p>Tapez ce code, puis le bouton vert :</p><span class="code">##004#</span></div><p class="m">Si votre messagerie ne revient pas toute seule, votre opérateur la réactive sur demande.</p></details>
 </section>
 <p class="m" style="margin-top:22px">Ça ne marche pas ? Appelez le <a href="tel:+33978466369">09 78 46 63 69</a> ou écrivez à <a href="mailto:contact@tarrelo.com">contact@tarrelo.com</a>.</p>
 </main>
 <script>
 (function () {
-  var $ = function (i) { return document.getElementById(i); };
-  var n = (new URLSearchParams(location.search).get('n') || '').replace(/[^0-9]/g, '').replace(/^33/, '0');
-  var cacher = function (oui) { ['avec', 'fixe', 'voip'].forEach(function (i) { $(i).hidden = oui; }); $('sans').hidden = !oui; };
+  var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search);
+  var n = (q.get('n') || '').replace(/[^0-9]/g, '').replace(/^33/, '0');
+  var cacher = function (oui) { $('avec').hidden = oui; $('sans').hidden = !oui; };
   if (!/^0[1-9][0-9]{8}$/.test(n)) { cacher(true); return; }
-  // Le code ne s'affiche que pour un numéro réellement attribué par Tarrelo : un lien modifié ne peut pas détourner des appels
+  // Les codes ne s'affichent que pour un numéro réellement attribué par Tarrelo : un lien modifié ne peut pas détourner des appels
   fetch('/verifier-numero?n=' + n).then(function (r) { return r.json(); }).then(function (d) { cacher(!(d && d.ok)); }).catch(function () { cacher(true); });
-  var code = '**004*' + n + '#';
-  $('code').textContent = code; $('numvoip').textContent = n.replace(/(..)(?=.)/g, '$1 '); $('codefixe').textContent = '*61*' + n + '#'; $('codefree').textContent = '*61*' + n + '*20#';
-  // iPhone refuse les liens d'appel contenant * ou # : on copie. Android ouvre le clavier avec le code déjà écrit.
-  if (/Android/i.test(navigator.userAgent)) {
-    var o = $('ouvrir'); o.hidden = false; o.href = 'tel:' + encodeURIComponent(code); o.className = 'btn';
-    $('copier').className = 'btn sec'; o.parentNode.insertBefore(o, $('copier'));
-    o.parentNode.querySelector('strong').textContent = 'Appuyez sur « Ouvrir le clavier avec le code ».';
-    $('etape2').innerHTML = '<strong>Vérifiez que le code est bien écrit</strong> sur le clavier. S’il manque, copiez-le et collez-le.';
+
+  var int = '+33' + n.slice(1), lisible = n.replace(/(..)(?=.)/g, '$1 '), android = /Android/i.test(navigator.userAgent), minuteur = null;
+  var NOMS = { '61': 'Quand vous ne répondez pas', '67': 'Quand vous êtes déjà en ligne', '62': 'Quand votre téléphone est éteint ou sans réseau' };
+  // Trois codes séparés : étoiles, format du numéro et suffixe selon l'opérateur
+  var trois = function (deb, num, suf) { return ['61', '67', '62'].map(function (c) { return { t: NOMS[c], c: deb + c + '*' + num + (suf || '') + '#' }; }); };
+  var groupe = [{ t: '', c: '*004*' + int + '#' }];
+  var OPS = {
+    orange: { nom: 'Orange', codes: groupe, secours: trois('**', int, '*11') },
+    sosh: { nom: 'Sosh', codes: groupe, secours: trois('**', int, '*11') },
+    sfr: { nom: 'SFR', codes: groupe, secours: trois('*', int) },
+    red: { nom: 'RED by SFR', codes: groupe, secours: trois('*', int) },
+    bouygues: { nom: 'Bouygues Telecom', codes: groupe, secours: trois('*', int) },
+    byou: { nom: 'B&You', codes: groupe, secours: trois('*', int) },
+    free: { nom: 'Free Mobile', avant: '<strong>Activez l’option de renvoi.</strong> Dans votre Espace Abonné Free Mobile (mobile.free.fr), cherchez « Renvoi d’appels métropolitains » dans les options de votre ligne et activez-la. Le forfait à 2 € peut ne pas la proposer.', codes: trois('**', n), secours: trois('**', int), separes: true },
+    autre: { nom: 'votre opérateur', codes: trois('**', n), secours: trois('**', int), separes: true },
+    fixe: { nom: 'votre ligne fixe ou box', codes: [{ t: '', c: '*61*' + n + '#' }], secours: [{ t: 'Sur une Freebox', c: '*61*' + n + '*20#' }], fixe: true, stop: ['#61#'] },
+    internet: { nom: 'votre ligne par Internet', web: true }
+  };
+  var texte = function (e, t) { e.textContent = t; return e; }, el = function (t, c) { var e = document.createElement(t); if (c) e.className = c; return e; };
+  var copier = function (valeur, cible, b, repos) {
+    var fin = function (ok) { b.textContent = ok ? 'Copié ✓' : 'Appuyez longtemps dessus pour copier'; setTimeout(function () { b.textContent = repos; }, 4000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(valeur).then(function () { fin(true); }, function () { fin(false); });
+    else { var r = document.createRange(); r.selectNodeContents(cible); var s = getSelection(); s.removeAllRanges(); s.addRange(r); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} fin(ok); }
+  };
+  var bloc = function (parent, x, appel, nomBouton) {
+    var nb = nomBouton || 'Copier le code';
+    if (x.t) parent.appendChild(texte(el('strong'), x.t));
+    var c = texte(el('span', 'code'), x.c); parent.appendChild(c);
+    // iPhone refuse les liens d'appel contenant * ou # : on copie. Android ouvre le clavier avec le code déjà écrit.
+    if (android && appel) { var a = texte(el('a', 'btn'), 'Ouvrir le clavier avec le code'); a.href = 'tel:' + encodeURIComponent(x.c); parent.appendChild(a); }
+    var b = texte(el('button', android && appel ? 'btn sec' : 'btn copie'), nb); b.type = 'button';
+    b.addEventListener('click', function () { copier(x.c, c, b, nb); }); parent.appendChild(b);
+  };
+  var li = function (html) { var l = el('li'); l.innerHTML = html; $('liste').appendChild(l); return l; };
+  var envoyer = function (type) {
+    try { fetch('/renvoi-evenement', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n: n, operateur: $('op').value, type: type }), keepalive: true }).catch(function () {}); } catch (e) {}
+  };
+
+  function afficher() {
+    var o = OPS[$('op').value]; clearInterval(minuteur);
+    ['etapes', 'verif', 'echec'].forEach(function (i) { $(i).hidden = !o; });
+    $('liste').innerHTML = ''; $('secours').innerHTML = ''; $('secours').hidden = true; $('etat').hidden = true; $('tester').disabled = false; $('rate').parentNode.hidden = false;
+    if (!o) return;
+    $('titre').textContent = 'À faire avec ' + o.nom;
+    if (o.web) {
+      li('<strong>Ouvrez votre compte</strong> chez votre opérateur et cherchez « Renvoi d’appel ».');
+      li('<strong>Choisissez « en cas de non-réponse »</strong>, et aussi « occupé » et « injoignable » si c’est proposé.');
+      var w = li('<strong>Indiquez ce numéro</strong>, puis enregistrez :'); bloc(w, { c: n }, false, 'Copier le numéro');
+    } else {
+      if (o.avant) li(o.avant);
+      var mode = o.fixe ? 'Décrochez votre téléphone fixe et composez ce code.' : o.codes.length > 1 ? 'Faites ces trois codes, l’un après l’autre.' : 'Copiez ce code.';
+      if (!o.fixe) li('<strong>Prenez le téléphone que vos clients appellent.</strong> S’il a deux SIM, choisissez la ligne professionnelle.');
+      var l = li('<strong>' + mode + '</strong>' + (o.codes.length > 1 ? ' Après chaque code, appuyez sur le bouton vert et attendez la confirmation.' : ''));
+      o.codes.forEach(function (x) { var d = el('div'); d.style.marginTop = '14px'; bloc(d, x, !o.fixe); l.appendChild(d); });
+      if (!o.fixe) li(android ? '<strong>Appuyez sur le bouton vert</strong> du clavier. Si le code n’est pas écrit, copiez-le et collez-le.' : '<strong>Ouvrez l’application Téléphone</strong>, puis « Clavier ». Appuyez un instant sur la zone du numéro, puis « Coller », et sur le bouton vert. Un message confirme l’activation.');
+      else li('<strong>Attendez la confirmation</strong>, puis raccrochez. Certaines box se règlent plutôt dans l’espace client de l’opérateur.');
+    }
+    $('stop').innerHTML = '';
+    if (o.web) $('stop').appendChild(texte(el('p'), 'Retirez le renvoi dans votre compte, chez votre opérateur.'));
+    else { $('stop').appendChild(texte(el('p'), (o.separes ? 'Tapez ces trois codes' : 'Tapez ce code') + (o.fixe ? ' sur votre téléphone fixe :' : ', puis le bouton vert :'))); (o.stop || (o.separes ? ['##61#', '##67#', '##62#'] : ['##004#'])).forEach(function (c) { $('stop').appendChild(texte(el('span', 'code'), c)); }); }
   }
-  $('copier').addEventListener('click', function () {
-    var b = this, fin = function (ok) { b.textContent = ok ? 'Code copié ✓' : 'Appuyez longtemps sur le code pour le copier'; setTimeout(function () { b.textContent = 'Copier le code'; }, 4000); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(function () { fin(true); }, function () { fin(false); });
-    else { var r = document.createRange(); r.selectNodeContents($('code')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} fin(ok); }
-  });
+
+  function secours() {
+    var o = OPS[$('op').value], s = $('secours'); if (!o) return;
+    $('rate').parentNode.hidden = true; s.hidden = false; s.innerHTML = '';
+    if (o.secours) {
+      s.appendChild(texte(el('p'), o.fixe ? 'Essayez cette autre version :' : 'Essayez cette autre version, un code après l’autre :'));
+      o.secours.forEach(function (x) { var d = el('div'); d.style.marginTop = '14px'; bloc(d, x, !o.fixe); s.appendChild(d); });
+    }
+    var b = texte(el('button', 'btn sec'), o.secours ? 'Toujours refusé' : 'Je n’y arrive pas'); b.type = 'button'; b.style.marginTop = '22px'; s.appendChild(b);
+    b.addEventListener('click', function () {
+      b.remove(); envoyer('echec');
+      s.appendChild(texte(el('p', 'non'), 'Votre ligne bloque sans doute le renvoi. Seul votre opérateur peut l’autoriser. Nous sommes prévenus et nous allons vous aider.'));
+      s.appendChild(texte(el('p'), 'Envoyez ce message à votre opérateur :'));
+      var t = 'Bonjour, je souhaite renvoyer mes appels sans réponse, occupés et injoignables vers le ' + lisible + '. Les codes de renvoi sont refusés sur ma ligne. Pouvez-vous autoriser le renvoi d’appel vers ce numéro, ou me dire quelle option activer ? Merci.';
+      var m = texte(el('div', 'msg'), t); s.appendChild(m);
+      var c = texte(el('button', 'btn'), 'Copier le message'); c.type = 'button'; s.appendChild(c);
+      c.addEventListener('click', function () { copier(t, m, c, 'Copier le message'); });
+    });
+  }
+
+  function tester() {
+    var debut = Date.now() - 5000, e = $('etat'); clearInterval(minuteur); $('tester').disabled = true; e.hidden = false; e.className = 'non';
+    e.textContent = 'Appelez votre numéro maintenant. Le résultat s’affiche ici une à deux minutes après la fin de l’appel.';
+    var fini = function (cl, t) { clearInterval(minuteur); e.className = cl; e.textContent = t; $('tester').disabled = false; $('tester').textContent = 'Refaire le test'; };
+    minuteur = setInterval(function () {
+      if (Date.now() - debut > 6 * 60000) { fini('non', 'Aucun appel n’est arrivé chez votre assistant. Appuyez sur « Le code est refusé » juste en dessous.'); return; }
+      fetch('/renvoi-etat?n=' + n + '&depuis=' + debut).then(function (r) { return r.json(); }).then(function (d) { if (d && d.recu) fini('ok', 'C’est activé ✓ Votre assistant a bien reçu l’appel.'); }).catch(function () {});
+    }, 10000);
+  }
+
+  $('op').addEventListener('change', function () { afficher(); if (this.value) envoyer('choix'); });
+  $('rate').addEventListener('click', secours); $('tester').addEventListener('click', tester);
+  if (OPS[q.get('o')]) $('op').value = q.get('o');
+  afficher();
 })();
 </script>
 </body>

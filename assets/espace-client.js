@@ -336,11 +336,9 @@
       + '<div class="fa"><button class="b">Enregistrer et continuer</button></div></form>';
     if (id === 'ligne') {
       var num = A.numero_assistant, nl = A.numero_lisible, nn = String(num || '').replace('+33', '0');
-      var codes = num ? '<div class="codes"><h4>Reliez votre téléphone à votre assistant</h4><p class="m">Une seule fois. Sur le téléphone que vos clients appellent, tapez le premier code, puis le bouton vert. Vous décrochez : rien ne change. Vous ne répondez pas : votre assistant prend l’appel.</p><table><tbody>'
-        + '<tr><td><strong>Activer</strong></td><td><code>**004*' + nn + '#</code></td></tr>'
-        + '<tr><td>Arrêter</td><td><code>##004#</code></td></tr></tbody></table>'
+      var codes = num ? '<div class="codes"><h4>Reliez votre téléphone à votre assistant</h4><p class="m">Une seule fois. Choisissez votre opérateur : les bons codes s’affichent, étape par étape. Vous décrochez : rien ne change. Vous ne répondez pas : votre assistant prend l’appel.</p>'
         + '<p><a class="b" href="/activer?n=' + nn + '" target="_blank" rel="noopener">Activer pas à pas</a></p>'
-        + '<p class="m">Ligne fixe ou box : le code est différent, il est sur cette même page.</p></div>'
+        + '<p class="m">Selon votre forfait, votre opérateur peut facturer les appels renvoyés. Pour arrêter l’assistant, le code est sur la même page.</p></div>'
         : '<div class="warn">' + (c.ligne_pro ? 'Le numéro de votre assistant est en cours d’attribution. Il s’affichera ici avec les codes de renvoi à composer.' : 'Indiquez votre ligne pro : le numéro de votre assistant vous sera ensuite attribué.') + '</div>';
       return '<form data-sec="ligne">' + (num ? '<div class="nasst"><span class="m">Numéro de votre assistant</span><strong>' + esc(nl) + '</strong></div>' : '') + '<div class="fg">'
         + fld('Votre numéro professionnel *', inp('ligne_pro', c.ligne_pro ? lisible(c.ligne_pro) : '', '06 12 34 56 78 ou 01 23 45 67 89', 'tel'), 'Le numéro que vos clients appellent. Il ne change pas.')
