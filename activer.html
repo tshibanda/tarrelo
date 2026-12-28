@@ -32,7 +32,7 @@ summary{cursor:pointer;font-weight:700;padding:4px 0}
 select{width:100%;box-sizing:border-box;margin-top:14px;min-height:54px;padding:12px 14px;border:2px solid #14213D;border-radius:12px;background:#fff;color:#14213D;font:600 17px/1.3 Inter,system-ui,sans-serif}select:focus-visible{outline:3px solid #FF6B4A;outline-offset:2px}
 .ok{background:#E3F4F1;border-radius:12px;padding:14px;font-weight:700}.non{background:#FFF1EC;border-radius:12px;padding:14px}
 .msg{background:#FFF8F1;border-radius:12px;padding:14px;margin:12px 0;user-select:all;-webkit-user-select:all}
-.btn.copie{margin-top:10px}
+.btn.copie,.btn.compose{margin-top:10px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -97,7 +97,7 @@ select{width:100%;box-sizing:border-box;margin-top:14px;min-height:54px;padding:
   // Les codes ne s'affichent que pour un numéro réellement attribué par Tarrelo : un lien modifié ne peut pas détourner des appels
   fetch('/verifier-numero?n=' + n).then(function (r) { return r.json(); }).then(function (d) { cacher(!(d && d.ok)); }).catch(function () { cacher(true); });
 
-  var int = '+33' + n.slice(1), lisible = n.replace(/(..)(?=.)/g, '$1 '), android = /Android/i.test(navigator.userAgent), minuteur = null;
+  var int = '+33' + n.slice(1), lisible = n.replace(/(..)(?=.)/g, '$1 '), android = /Android/i.test(navigator.userAgent), iphone = /iPhone|iPad|iPod/i.test(navigator.userAgent), mobile = android || iphone, minuteur = null;
   var NOMS = { '61': 'Quand vous ne répondez pas', '67': 'Quand vous êtes déjà en ligne', '62': 'Quand votre téléphone est éteint ou sans réseau' };
   // Trois codes séparés : étoiles, format du numéro et suffixe selon l'opérateur
   var trois = function (deb, num, suf) { return ['61', '67', '62'].map(function (c) { return { t: NOMS[c], c: deb + c + '*' + num + (suf || '') + '#' }; }); };
@@ -124,9 +124,13 @@ select{width:100%;box-sizing:border-box;margin-top:14px;min-height:54px;padding:
     var nb = nomBouton || 'Copier le code';
     if (x.t) parent.appendChild(texte(el('strong'), x.t));
     var c = texte(el('span', 'code'), x.c); parent.appendChild(c);
-    // iPhone refuse les liens d'appel contenant * ou # : on copie. Android ouvre le clavier avec le code déjà écrit.
-    if (android && appel) { var a = texte(el('a', 'btn'), 'Ouvrir le clavier avec le code'); a.href = 'tel:' + encodeURIComponent(x.c); parent.appendChild(a); }
-    var b = texte(el('button', android && appel ? 'btn sec' : 'btn copie'), nb); b.type = 'button';
+    // Un appui compose le code. L'étoile et le dièse sont encodés (%2A, %23), sinon l'iPhone ignore le lien.
+    // Le code est aussi copié au même moment : si rien ne s'ouvre, il reste à le coller dans le clavier.
+    if (mobile && appel) {
+      var a = texte(el('a', 'btn compose'), 'Composer le code'); a.href = 'tel:' + encodeURIComponent(x.c).replace(/\*/g, '%2A'); parent.appendChild(a);
+      a.addEventListener('click', function () { try { if (navigator.clipboard) navigator.clipboard.writeText(x.c).catch(function () {}); } catch (e) {} setTimeout(function () { a.textContent = 'Recomposer le code'; }, 1500); });
+    }
+    var b = texte(el('button', mobile && appel ? 'btn sec' : 'btn copie'), nb); b.type = 'button';
     b.addEventListener('click', function () { copier(x.c, c, b, nb); }); parent.appendChild(b);
   };
   var li = function (html) { var l = el('li'); l.innerHTML = html; $('liste').appendChild(l); return l; };
@@ -146,16 +150,16 @@ select{width:100%;box-sizing:border-box;margin-top:14px;min-height:54px;padding:
       var w = li('<strong>Indiquez ce numéro</strong>, puis enregistrez :'); bloc(w, { c: n }, false, 'Copier le numéro');
     } else {
       if (o.avant) li(o.avant);
-      var mode = o.fixe ? 'Décrochez votre téléphone fixe et composez ce code.' : o.codes.length > 1 ? 'Faites ces trois codes, l’un après l’autre.' : 'Copiez ce code.';
+      var mode = o.fixe ? 'Décrochez votre téléphone fixe et composez ce code.' : o.codes.length > 1 ? 'Faites ces trois codes, l’un après l’autre.' : mobile ? 'Composez ce code.' : 'Tapez ce code.';
       if (!o.fixe) li('<strong>Prenez le téléphone que vos clients appellent.</strong> S’il a deux SIM, choisissez la ligne professionnelle.');
-      var l = li('<strong>' + mode + '</strong>' + (o.codes.length > 1 ? ' Après chaque code, appuyez sur le bouton vert et attendez la confirmation.' : ''));
+      var l = li('<strong>' + mode + '</strong>' + (o.codes.length > 1 ? ' Attendez la confirmation, puis revenez ici pour le suivant.' : ''));
       o.codes.forEach(function (x) { var d = el('div'); d.style.marginTop = '14px'; bloc(d, x, !o.fixe); l.appendChild(d); });
-      if (!o.fixe) li(android ? '<strong>Appuyez sur le bouton vert</strong> du clavier. Si le code n’est pas écrit, copiez-le et collez-le.' : '<strong>Ouvrez l’application Téléphone</strong>, puis « Clavier ». Appuyez un instant sur la zone du numéro, puis « Coller », et sur le bouton vert. Un message confirme l’activation.');
+      if (!o.fixe) li(mobile ? '<strong>Confirmez l’appel</strong> si votre téléphone le demande, ou appuyez sur le bouton vert. Un message indique que c’est activé.<br><span class="m">Rien ne s’ouvre ? Le code est déjà copié. Ouvrez l’application Téléphone, puis « Clavier », appuyez un instant sur la zone du numéro, « Coller », et le bouton vert.</span>' : '<strong>Ouvrez cette page sur votre téléphone</strong> pour composer le code en un appui. Sinon, tapez-le sur le clavier du téléphone, puis appuyez sur le bouton vert.');
       else li('<strong>Attendez la confirmation</strong>, puis raccrochez. Certaines box se règlent plutôt dans l’espace client de l’opérateur.');
     }
     $('stop').innerHTML = '';
     if (o.web) $('stop').appendChild(texte(el('p'), 'Retirez le renvoi dans votre compte, chez votre opérateur.'));
-    else { $('stop').appendChild(texte(el('p'), (o.separes ? 'Tapez ces trois codes' : 'Tapez ce code') + (o.fixe ? ' sur votre téléphone fixe :' : ', puis le bouton vert :'))); (o.stop || (o.separes ? ['##61#', '##67#', '##62#'] : ['##004#'])).forEach(function (c) { $('stop').appendChild(texte(el('span', 'code'), c)); }); }
+    else { $('stop').appendChild(texte(el('p'), (o.separes ? 'Tapez ces trois codes' : 'Tapez ce code') + (o.fixe ? ' sur votre téléphone fixe :' : ', puis le bouton vert :'))); (o.stop || (o.separes ? ['##61#', '##67#', '##62#'] : ['##004#'])).forEach(function (c) { var d = el('div'); d.style.marginTop = '14px'; bloc(d, { c: c }, !o.fixe); $('stop').appendChild(d); }); }
   }
 
   function secours() {
