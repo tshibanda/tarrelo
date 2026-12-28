@@ -394,6 +394,20 @@
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const v = $('.voile'); if (v) v.remove(); } });
   // Bouton retour du téléphone : ferme d'abord ce qui est ouvert par-dessus
+  // Fiche, message ou appel ouvert : la page derrière ne défile pas (iOS fait défiler le fond quand le panneau n'a rien à défiler ou arrive en butée)
+  let tx = 0, ty = 0;
+  document.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchmove', (e) => {
+    const l = document.querySelectorAll('.voile,.appel' + (web() ? '' : ',.plein')), haut = l[l.length - 1];
+    if (!haut || e.touches.length > 1 || !e.cancelable) return;
+    const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+    if (Math.abs(dx) > Math.abs(dy)) return;
+    for (let x = e.target; x && x !== document.body && haut.contains(x); x = x.parentElement) {
+      const reste = x.scrollHeight - x.clientHeight;
+      if (reste > 1 && /auto|scroll/.test(getComputedStyle(x).overflowY) && (dy > 0 ? x.scrollTop > 0 : x.scrollTop < reste - 1)) return;
+    }
+    e.preventDefault();
+  }, { passive: false });
   window.addEventListener('popstate', () => { const l = document.querySelectorAll('.plein,.voile'), x = l[l.length - 1]; if (x) { x.remove(); if (x.classList.contains('lecture')) oublier(); } });
   window.addEventListener('hashchange', () => { document.querySelectorAll('.voile,.plein').forEach((x) => x.remove()); oublier(); rendre(); if (!D) actualiser(); });
   large.addEventListener('change', () => { if (route()[0] !== 'mails' || !lire('session')) return; rendre(); if (!D) actualiser(); });

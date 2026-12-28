@@ -101,3 +101,5 @@ html.int{--fond:#FFF8F1;--carte:#fff;--txt:#14213D;--doux:#566074;--bord:#E8DFD3
 html.int body.web{--m:0px;--l:380px}html.int .clo{display:none}html.int .puces button.on{background:#14213D;color:#FFF8F1}
 html.int body:not(.web) #app>main{padding-bottom:24px}html.int .toast{bottom:92px}
 html.int .lecture main{display:flex;flex-direction:column;min-height:calc(100dvh - 65px);padding-bottom:88px}html.int #corps{flex:1;display:flex;flex-direction:column}html.int .corps{flex:1;min-height:360px}
+/* panneau ouvert : le fond ne défile pas */
+html:has(.voile,.appel),html:has(body:not(.web) .plein){overflow:hidden}
