@@ -14,6 +14,19 @@
   status = 200
   force = true
 
+# Page /activer : test du renvoi et suivi (servis par n8n)
+[[redirects]]
+  from = "/renvoi-etat"
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/renvoi-etat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/renvoi-evenement"
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/renvoi-evenement"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "https://www.tarrelo.com/*"
   to = "https://tarrelo.com/:splat"
