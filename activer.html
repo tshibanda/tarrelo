@@ -83,8 +83,10 @@ select{width:100%;box-sizing:border-box;margin-top:14px;min-height:54px;padding:
 <p class="m">L’assistant remplace votre messagerie tant qu’il est activé.</p>
 </section>
 
-<section class="card">
-<details><summary>Arrêter l’assistant</summary><div id="stop"><p>Tapez ce code, puis le bouton vert :</p><span class="code">##004#</span></div><p class="m">Si votre messagerie ne revient pas toute seule, votre opérateur la réactive sur demande.</p></details>
+<section class="card" id="desactiver">
+<h2>Pour désactiver la redirection</h2>
+<p>Quand vous voulez, depuis le même téléphone. Vos appels ne passent plus par l’assistant.</p>
+<div id="stop"><p>Tapez ce code, puis le bouton vert :</p><span class="code">##004#</span></div>
 </section>
 <p class="m" style="margin-top:22px">Ça ne marche pas ? Appelez le <a href="tel:+33978466369">09 78 46 63 69</a> ou écrivez à <a href="mailto:contact@tarrelo.com">contact@tarrelo.com</a>.</p>
 </main>
@@ -159,7 +161,7 @@ select{width:100%;box-sizing:border-box;margin-top:14px;min-height:54px;padding:
     }
     $('stop').innerHTML = '';
     if (o.web) $('stop').appendChild(texte(el('p'), 'Retirez le renvoi dans votre compte, chez votre opérateur.'));
-    else { $('stop').appendChild(texte(el('p'), (o.separes ? 'Tapez ces trois codes' : 'Tapez ce code') + (o.fixe ? ' sur votre téléphone fixe :' : ', puis le bouton vert :'))); (o.stop || (o.separes ? ['##61#', '##67#', '##62#'] : ['##004#'])).forEach(function (c) { var d = el('div'); d.style.marginTop = '14px'; bloc(d, { c: c }, !o.fixe); $('stop').appendChild(d); }); }
+    else { $('stop').appendChild(texte(el('p'), o.fixe ? 'Tapez ce code sur votre téléphone fixe :' : o.separes ? 'Composez ces trois codes, l’un après l’autre :' : 'Composez ce code :')); (o.stop || (o.separes ? ['##61#', '##67#', '##62#'] : ['##004#'])).forEach(function (c) { var d = el('div'); d.style.marginTop = '14px'; bloc(d, { c: c }, !o.fixe); $('stop').appendChild(d); }); }
   }
 
   function secours() {
