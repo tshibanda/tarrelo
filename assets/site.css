@@ -277,3 +277,37 @@ main [style*="background: #FFFFFF"][style*="border-radius"],main .card{backgroun
 .offre30-t{font-weight:800;font-size:19px;margin:0 0 10px}
 .offre30-c ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15.5px;line-height:1.5}
 @media (max-width:640px){.offre30 span{display:none}.offre30-h .btn{width:100%}}
+
+/* Accueil : scène « votre assistant prend les appels » (30 déc. 2026) */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.grad-h{background:linear-gradient(95deg,#C2370F 0%,#E0471F 45%,#F4623F 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#D9431F}
+.hero-sc{display:grid!important;grid-template-columns:minmax(0,1fr);gap:32px!important;align-items:start!important}
+.sc{min-width:0}
+.sc-in{position:relative;height:430px;border-radius:32px;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(255,247,242,.82));border:1px solid rgba(232,223,211,.8);box-shadow:0 40px 80px -46px rgba(20,33,61,.45)}
+.sc-cv{position:absolute;inset:0;width:100%;height:100%}
+.sc-orb{position:absolute;left:23%;top:43%;width:0;height:0}
+.sc-lb{position:absolute;left:23%;top:calc(43% + 78px);transform:translateX(-50%);background:#14213D;color:#FFF8F1;font-size:13px;font-weight:700;line-height:1;padding:11px 15px;border-radius:999px;white-space:nowrap}
+.sc-c{position:absolute;left:51%;right:12px;top:calc(8% + var(--k)*23%);display:flex;align-items:center;gap:10px;opacity:.5;transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.sc-c.on{opacity:1;transform:translateX(-4px)}
+.sc-ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#C2370F;border:1px solid #F1E4D8;box-shadow:0 12px 24px -14px rgba(20,33,61,.5);transition:background .4s,color .4s}
+.sc-c.on .sc-ic{background:#FF6B4A;color:#14213D;border-color:#FF6B4A}
+.sc-tx{min-width:0}.sc-tx strong{display:block;font-size:15px;line-height:1.25;color:#14213D}.sc-tx small{display:block;font-size:13px;line-height:1.3;color:#4A5568}
+.sc-pop{position:absolute;z-index:2;left:22%;right:14px;top:30%;padding:16px 20px;border-radius:20px;background:#fff;border:1.5px solid #BFE3DD;box-shadow:0 26px 50px -20px rgba(42,157,143,.55);opacity:0;transform:translateY(18px) scale(.94);filter:blur(8px);transition:opacity .45s,transform .55s cubic-bezier(.2,.9,.25,1.15),filter .45s;pointer-events:none}
+.sc-pop.on{opacity:1;transform:none;filter:none}
+.sc-pop small{display:block;font-size:14px;font-weight:700;color:#1C7469;line-height:1.35}
+.sc-pop strong{display:block;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:27px;line-height:1.2;letter-spacing:-.6px;font-weight:800;color:#14213D;margin-top:2px}
+.sc-n{position:absolute;left:14px;bottom:14px;padding:11px 16px;border-radius:16px;background:rgba(255,255,255,.94);border:1px solid #F1E4D8;box-shadow:0 14px 30px -20px rgba(20,33,61,.5)}
+.sc-n small{display:block;font-size:12.5px;color:#4A5568}.sc-n strong{display:block;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:25px;line-height:1.15;font-weight:800;color:#14213D}
+.sc-ex{font-size:13.5px;color:#4A5568;text-align:center;margin-top:12px}
+@media (min-width:1000px){
+  .hero-sc{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);column-gap:56px!important;grid-template-rows:auto 1fr}
+  .hero-sc .hero-a{grid-area:1/1}.hero-sc .hero-b{grid-area:2/1}.hero-sc .sc{grid-area:1/2/3/3;position:sticky;top:100px}
+  .sc-in{height:580px;border-radius:40px}
+  .sc-lb{top:calc(43% + 122px);font-size:15px;padding:13px 20px}
+  .sc-c{left:54%;gap:14px}.sc-ic{width:58px;height:58px}.sc-tx strong{font-size:17px}.sc-tx small{font-size:14.5px}
+  .sc-pop{left:28%;right:28px;padding:22px 26px}.sc-pop small{font-size:15.5px}.sc-pop strong{font-size:34px}
+  .sc-n{left:24px;bottom:24px;padding:14px 20px}.sc-n strong{font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){.sc-c{opacity:1}}
+@media (max-width:999px){#top .hero.hero-sc>div:last-child{transform:none!important;margin-bottom:0!important}}
+@media (max-width:999px){.sc{width:100%;max-width:560px;margin:0 auto}}

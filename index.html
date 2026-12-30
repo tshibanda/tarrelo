@@ -35,7 +35,7 @@
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261230b">
+<link rel="stylesheet" href="/assets/site.css?v=20261230f">
 
 <!-- Données structurées -->
 <script type="application/ld+json">
@@ -248,12 +248,16 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}
 
 <main id="contenu">
 <section id="top" style="padding: 44px 0 72px">
-<div class="wrap hero">
-<div style="display: flex; flex-direction: column; gap: 24px">
-<h1 class="h1x" style="font-size: clamp(34px, 3.7vw, 50px) !important; line-height: 1.1 !important; font-weight: 800; letter-spacing: -1.2px">Récupérez les clients <span style="color: #D9431F; -webkit-text-fill-color: #D9431F">qui raccrochent sur votre messagerie.</span></h1>
+<div class="wrap hero hero-sc">
+<div class="hero-a" style="display: flex; flex-direction: column; gap: 24px">
+<h1 class="h1x" style="font-size: clamp(34px, 3.7vw, 50px) !important; line-height: 1.1 !important; font-weight: 800; letter-spacing: -1.2px">Récupérez les clients <span class="grad-h">qui raccrochent sur votre messagerie.</span></h1>
 <p style="font-size: 20px; line-height: 1.55; color: #4A5568; max-width: 540px">Quand vous êtes sur un chantier, Tarrelo répond à votre place. Cet assistant téléphonique IA note la demande et vous l’envoie par SMS, jour et nuit.</p>
+<p class="rot">Votre assistant&nbsp;: <span class="rot-pill" aria-hidden="true"><span><i>✓</i>Décroche 24h/24, 7j/7</span><span><i>✓</i>Prend les rendez-vous</span><span><i>✓</i>Vous passe les urgences</span><span><i>✓</i>Vous envoie un SMS par appel</span><span><i>✓</i>Garde votre numéro</span></span><span class="vh">décroche 24h/24, prend les rendez-vous, vous passe les urgences et vous envoie un SMS par appel.</span></p>
 <div class="offre30-h"><a href="/essai?formule=standard" rel="nofollow" data-formule="standard" data-place="haut" class="btn" style="background: #FF6B4A; color: #14213D">Profiter de mes 30 minutes offertes</a><p><strong>30 minutes d’appels offertes</strong> pour l’essayer sur vos vrais appels. Carte demandée, 0 € aujourd’hui.</p></div>
 <div class="ecoute"><button type="button" id="ecouter-appel" aria-pressed="false"><span class="ecoute-i" aria-hidden="true"></span><span class="ecoute-t">Écouter un appel (23 s)</span></button><p>Appel d’exemple&nbsp;: une fuite sous un évier.</p><audio id="audio-appel" src="/assets/exemple-appel.mp3" preload="none"></audio></div>
+</div>
+<div class="sc" role="img" aria-label="Exemple : quatre clients appellent, votre assistant prend un rendez-vous, vous passe une urgence et note les demandes."><div class="sc-in" aria-hidden="true"><canvas class="sc-cv"></canvas><span class="sc-orb"></span><span class="sc-lb">Votre assistant</span><div class="sc-c" style="--k:0"><span class="sc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.500 10 12 3 12 3z"/></svg></span><span class="sc-tx"><strong>Mme Martin</strong><small>Fuite sous l’évier</small></span></div><div class="sc-c" style="--k:1"><span class="sc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.500" r="4.500"/><path d="M11.300 12.300 20 3.500M16.500 7l3 3M14 9.500l2 2"/></svg></span><span class="sc-tx"><strong>M. Petit</strong><small>Porte claquée</small></span></div><div class="sc-c" style="--k:2"><span class="sc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.500 5.500 5.500 5.500 10.500a5.500 5.500 0 0 1-11 0c0-2 1-3.500 2-4.500.300 1.500 1 2.300 2 2.500C10 8.500 10.500 5.500 12 3z"/></svg></span><span class="sc-tx"><strong>M. Diallo</strong><small>Devis chaudière</small></span></div><div class="sc-c" style="--k:3"><span class="sc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 12 4.500 21 12M6 10v9.500h12V10"/><path d="M10 19.500V14h4v5.500"/></svg></span><span class="sc-tx"><strong>Mme Leroy</strong><small>Tuile envolée</small></span></div><div class="sc-pop"><small></small><strong></strong></div><div class="sc-n"><small>Appels pris ce soir</small><strong>0</strong></div></div><p class="sc-ex">Exemple d’une soirée, pendant que vous êtes occupé.</p></div>
+<div class="hero-b" style="display: flex; flex-direction: column; gap: 24px">
 <form class="inst-form" id="rappel" style="display: flex; flex-direction: column; gap: 14px; max-width: 480px; background: #FFFFFF; border: 1px solid #E8DFD3; border-radius: 18px; padding: 24px; position: relative; scroll-margin-top: 96px; box-shadow: 0 18px 40px -24px rgba(20,33,61,.35)">
 <div><p style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 800; font-size: 20px; line-height: 1.25">On vous rappelle et on règle tout avec vous</p><p style="font-size: 15px; line-height: 1.5; color: #4A5568; margin-top: 4px">Comptez 10 minutes. Vous n’avez rien à installer.</p></div>
 <label style="font-size: 14px; font-weight: 600">Votre numéro<input name="telephone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" style="display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:12px 14px;min-height:50px;border:1.5px solid #E8DFD3;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:#14213D"></label>
@@ -271,57 +275,6 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}
 <p style="font-size: 15.5px; font-weight: 600"><a href="/demo" style="color: #14213D">Entendez-le avec le nom de votre entreprise</a></p>
 </div>
 
-<div style="display: flex; flex-direction: column; align-items: center; padding: 8px 0 24px">
-<div style="position: relative; width: 320px; height: 680px; background: #1C1C1E; border-radius: 56px; padding: 11px; box-sizing: border-box; box-shadow: 0 0 0 2px #48484A, 0 0 0 4px #1C1C1E, 0 40px 80px rgba(20, 33, 61, 0.28)">
-<div aria-hidden="true" style="position: absolute; left: -6px; top: 120px; width: 4px; height: 32px; background: #2C2C2E; border-radius: 2px 0 0 2px"></div>
-<div aria-hidden="true" style="position: absolute; left: -6px; top: 170px; width: 4px; height: 56px; background: #2C2C2E; border-radius: 2px 0 0 2px"></div>
-<div aria-hidden="true" style="position: absolute; left: -6px; top: 236px; width: 4px; height: 56px; background: #2C2C2E; border-radius: 2px 0 0 2px"></div>
-<div aria-hidden="true" style="position: absolute; right: -6px; top: 190px; width: 4px; height: 88px; background: #2C2C2E; border-radius: 0 2px 2px 0"></div>
-<div role="img" aria-label="Exemple de SMS récapitulatif envoyé par Tarrelo sur un iPhone" style="position: relative; height: 100%; background: #FFFFFF; border-radius: 46px; overflow: hidden; display: flex; flex-direction: column; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; color: #000000">
-<div aria-hidden="true" style="position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 100px; height: 30px; background: #000000; border-radius: 20px; z-index: 2"></div>
-<div aria-hidden="true" style="height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 26px 0 34px; box-sizing: border-box; font-size: 15px; font-weight: 600">
-<span><span data-v="msg2time">21:12</span></span>
-<span style="display: flex; align-items: center; gap: 5px">
-<svg width="17" height="11" viewBox="0 0 17 11" fill="#000000"><rect x="0" y="7" width="3" height="4" rx="1"></rect><rect x="4.5" y="5" width="3" height="6" rx="1"></rect><rect x="9" y="2.5" width="3" height="8.5" rx="1"></rect><rect x="13.5" y="0" width="3" height="11" rx="1"></rect></svg>
-<svg width="15" height="11" viewBox="0 0 15 11" fill="#000000"><path d="M7.5 2.3c2 0 3.8.8 5.2 2.1l1.1-1.2A9 9 0 0 0 7.5.6 9 9 0 0 0 1.2 3.2l1.1 1.2a7.4 7.4 0 0 1 5.2-2.1zm0 3.3c1.1 0 2.1.4 2.9 1.1l1.1-1.2a5.9 5.9 0 0 0-8 0l1.1 1.2a4.2 4.2 0 0 1 2.9-1.1zm0 3.2c-.4 0-.8.2-1.1.5l1.1 1.2 1.1-1.2c-.3-.3-.7-.5-1.1-.5z"></path></svg>
-<svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" stroke="#000000" stroke-opacity="0.4"></rect><rect x="2" y="2" width="16" height="8" rx="2" fill="#000000"></rect><path d="M24 4v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="#000000" fill-opacity="0.4"></path></svg>
-</span>
-</div>
-<div style="flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 16px 10px; background: #F7F7F7; border-bottom: 0.5px solid #D1D1D6; position: relative">
-<span aria-hidden="true" style="position: absolute; left: 14px; top: 14px; display: flex; align-items: center; gap: 2px; color: #007AFF; font-size: 17px"><svg width="11" height="18" viewBox="0 0 11 18" fill="none" stroke="#007AFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L2 9l7 7"></path></svg>12</span>
-<img src="/assets/tarrelo-vignette-192.png" width="50" height="50" alt="" style="width: 50px; height: 50px; border-radius: 50%; display: block; box-shadow: 0 1px 3px rgba(0,0,0,.15)">
-<span style="font-size: 12px; color: #000000; display: flex; align-items: center; gap: 3px">Tarrelo <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="#8E8E93" stroke-width="1.6" stroke-linecap="round"><path d="M1 1l4 4-4 4"></path></svg></span>
-</div>
-<div style="flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 12px 12px 8px; overflow: hidden">
-<p style="text-align: center; font-size: 11px; color: #8E8E93; margin-bottom: 4px"><span style="font-weight: 600">SMS</span><br>Aujourd'hui <span data-v="msg1time">18:47</span></p>
-<div style="align-self: flex-start; max-width: 82%; background: #E9E9EB; border-radius: 18px 18px 18px 6px; padding: 8px 12px; font-size: 14.5px; line-height: 1.32; letter-spacing: -0.1px">
-<p style="font-weight: 600">Nouvel appel · <span data-v="msg1who">Mme Martin · 06 12 34 56 78</span></p>
-<p><span data-v="msg1what">Fuite sous l'évier, cuisine. Pas urgent.</span></p>
-<p style="font-weight: 600; margin-top: 4px"><span data-v="msg1tag">RDV pris : mardi 14h</span></p>
-</div>
-<p style="text-align: center; font-size: 11px; color: #8E8E93; margin: 8px 0 4px">Aujourd'hui <span data-v="msg2time">21:12</span></p>
-<div style="align-self: flex-start; max-width: 82%; background: #E9E9EB; border-radius: 18px 18px 18px 6px; padding: 8px 12px; font-size: 14.5px; line-height: 1.32; letter-spacing: -0.1px">
-<p style="font-weight: 600">Nouvel appel · <span data-v="msg2who">M. Diallo</span></p>
-<p><span data-v="msg2what">Devis pour une chaudière. Rappel souhaité demain matin.</span></p>
-</div>
-<div style="align-self: flex-start; max-width: 82%; background: #E9E9EB; border-radius: 18px 18px 18px 6px; padding: 8px 12px; font-size: 14.5px; line-height: 1.32; letter-spacing: -0.1px">
-<p>Bilan de la soirée : 2 appels décrochés, 2 clients récupérés.</p>
-</div>
-<div style="align-self: flex-end; max-width: 70%; background: #34C759; color: #FFFFFF; border-radius: 18px 18px 6px 18px; padding: 8px 12px; font-size: 14.5px; line-height: 1.32; margin-top: 6px">
-<p>Top, merci !</p>
-</div>
-<p style="align-self: flex-end; font-size: 11px; color: #8E8E93; margin-right: 4px">Distribué</p>
-</div>
-<div aria-hidden="true" style="flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 10px 26px">
-<span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #E9E9EB; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" stroke="#8E8E93" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"></path></svg></span>
-<span style="flex: 1; height: 34px; border: 1px solid #D1D1D6; border-radius: 17px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 15px; color: #8E8E93; box-sizing: border-box">SMS<svg width="12" height="17" viewBox="0 0 12 17" fill="none" stroke="#8E8E93" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="1" width="6" height="10" rx="3"></rect><path d="M1 8a5 5 0 0 0 10 0M6 13v3"></path></svg></span>
-</div>
-<div aria-hidden="true" style="position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 120px; height: 5px; background: #000000; border-radius: 3px"></div>
-</div>
-<div class="story" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
-<p class="story-cap" aria-live="polite"></p>
-</div>
-</div>
 </div>
 </section>
 <section aria-label="Notre étude" style="background: #14213D; padding: 36px 0"><div class="wrap" style="display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap"><p style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 56px; line-height: 1; font-weight: 800; color: #FF8A6E">62&nbsp;%</p><p style="flex: 1 1 320px; font-size: 19px; line-height: 1.5; color: #FFFFFF">des 300 artisans d’Île-de-France que nous avons appelés n’ont pas décroché, pendant leurs horaires d’ouverture. <a href="/etude-joignabilite" style="color: #FFFFFF; text-decoration: underline">Voir l’étude</a></p></div></section>
@@ -454,7 +407,7 @@ set('appels',A);set('panierTxt',fmt(P));set('taux',T);set('chantiers',Math.round
 [a,p,t].forEach(function(i){i&&i.addEventListener('input',calc);});if(a)calc();
 })();
 </script>
-<script src="/assets/site.js?v=20261230b" defer></script>
+<script src="/assets/site.js?v=20261230f" defer></script>
 <script src="/assets/sortie.js?v=3" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5c8d91ca549549fd8a6a05d3352d1778"}'></script><!-- End Cloudflare Web Analytics -->
 <script>(function(){var b=document.getElementById('ecouter-appel'),a=document.getElementById('audio-appel');if(!b||!a)return;var t=b.querySelector('.ecoute-t'),d=t.textContent;function m(on){b.setAttribute('aria-pressed',on);t.textContent=on?'Mettre en pause':d}

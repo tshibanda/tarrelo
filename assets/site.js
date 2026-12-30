@@ -323,3 +323,55 @@
     });
   });
 })();
+
+/* Accueil : scène « votre assistant prend les appels » (sphère de points, liens, cartes) */
+(function () {
+  var S = document.querySelector('.sc-in'); if (!S) return;
+  var cv = S.querySelector('canvas'), g = cv.getContext('2d'), orb = S.querySelector('.sc-orb'), cs = S.querySelectorAll('.sc-c'), pop = S.querySelector('.sc-pop'), nb = S.querySelector('.sc-n strong');
+  var calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var R = [['Rendez-vous pris · Mme Martin', 'Mardi à 14 h'], ['Urgence · M. Petit', 'Appel transféré'], ['Devis noté · M. Diallo', 'À rappeler à 8 h'], ['Demande notée · Mme Leroy', 'SMS envoyé']];
+  var W, H, cx, cy, ray, but, P = [], i;
+  for (i = 0; i < 620; i++) { var y = 1 - 2 * (i + .5) / 620, r = Math.sqrt(1 - y * y), a = i * 2.39996; P.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
+  function taille() {
+    var b = S.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = S.clientWidth; H = S.clientHeight;
+    cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+    cx = orb.offsetLeft; cy = orb.offsetTop; ray = W > 480 ? 88 : 56;
+    but = Array.prototype.map.call(cs, function (c) { var ic = c.querySelector('.sc-ic'); return [c.offsetLeft - 6, c.offsetTop + ic.offsetTop + ic.offsetHeight / 2]; });
+  }
+  var k = 0, t0 = 0, montre = false, T = 3600;
+  function pt(b, u) { var x0 = cx + ray * 1.12, m = (x0 + b[0]) / 2, v = 1 - u; return [v * v * v * x0 + 3 * v * v * u * m + 3 * v * u * u * m + u * u * u * b[0], v * v * v * cy + 3 * v * v * u * cy + 3 * v * u * u * b[1] + u * u * u * b[1]]; }
+  function dessine(t, e) {
+    g.clearRect(0, 0, W, H);
+    but.forEach(function (b, j) {
+      var x0 = cx + ray * 1.12, m = (x0 + b[0]) / 2, on = !calme && j === k;
+      g.beginPath(); g.moveTo(x0, cy); g.bezierCurveTo(m, cy, m, b[1], b[0], b[1]);
+      g.strokeStyle = on ? 'rgba(255,107,74,.85)' : 'rgba(20,33,61,.13)'; g.lineWidth = on ? 2.2 : 1.6; g.stroke();
+      if (on && e < 1000) { var q = pt(b, 1 - e / 1000); g.beginPath(); g.arc(q[0], q[1], 5, 0, 7); g.fillStyle = '#FF6B4A'; g.fill(); }
+    });
+    var h = g.createRadialGradient(cx, cy, 0, cx, cy, ray * 1.7); h.addColorStop(0, 'rgba(255,154,127,.34)'); h.addColorStop(1, 'rgba(255,154,127,0)');
+    g.fillStyle = h; g.fillRect(cx - ray * 2, cy - ray * 2, ray * 4, ray * 4);
+    var parle = !calme && e > 900 && e < 2600 ? 1 : .35, s = t / 1000, c1 = Math.cos(s * .35), s1 = Math.sin(s * .35);
+    P.forEach(function (p) {
+      var o = 1 + parle * (.07 * Math.sin(p[1] * 5 + s * 3.2) + .05 * Math.sin(p[0] * 6 - s * 2.4)), x = p[0] * c1 - p[2] * s1, z = p[0] * s1 + p[2] * c1, f = (z + 1) / 2;
+      g.fillStyle = f > .5 ? 'rgba(194,55,15,' + (.35 + f * .6) + ')' : 'rgba(255,107,74,' + (.18 + f * .5) + ')';
+      g.beginPath(); g.arc(cx + x * ray * o, cy + p[1] * ray * o, .7 + f * (ray > 60 ? 1.1 : .8), 0, 7); g.fill();
+    });
+  }
+  function etape(n) { k = n; cs.forEach(function (c, j) { c.classList.toggle('on', j === n); }); if (n === 0) nb.textContent = '0'; montre = false; }
+  function carte() { montre = true; pop.children[0].textContent = R[k][0]; pop.children[1].textContent = R[k][1]; pop.style.top = [30, 51, 24, 42][k] + '%'; pop.classList.add('on'); nb.textContent = k + 1; }
+  taille(); addEventListener('resize', function () { taille(); if (calme) dessine(0, 0); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { taille(); if (calme) dessine(0, 0); });
+  if (calme) { carte(); nb.textContent = R.length; dessine(0, 0); return; }
+  var vu = true, run = 0;
+  function image(t) {
+    if (!vu || document.hidden) { run = 0; return; }
+    if (!t0) t0 = t; var e = t - t0;
+    if (e > T) { t0 = t; e = 0; etape((k + 1) % R.length); }
+    if (e > 1000 && e < 3000 && !montre) carte();
+    if (e > 3000) pop.classList.remove('on');
+    dessine(t, e); run = requestAnimationFrame(image);
+  }
+  function lance() { if (!run && vu && !document.hidden) { t0 = 0; pop.classList.remove('on'); etape(k); run = requestAnimationFrame(image); } }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (x) { vu = x[0].isIntersecting; lance(); }).observe(S);
+  document.addEventListener('visibilitychange', lance); etape(0); lance();
+})();
