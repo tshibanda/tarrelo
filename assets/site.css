@@ -165,7 +165,7 @@ body::before{content:"";position:fixed;inset:-25vmax;z-index:-1;pointer-events:n
 @media (max-width:1180px){.site-hd .navlinks .hd-tel{display:none!important}}
 
 /* ================= Refonte UX 2026-12 : titres bicolores, flou d'apparition, verre, sections aérées ================= */
-:root{--navy:#14213D;--coral:#FF6B4A;--peach:#FF9A7F;--teal:#2A9D8F;--cream:#FFF8F1}
+:root{--navy:#14213D;--coral:#FF6B4A;--peach:#FF9A7F;--teal:#E0471F;--cream:#FFF8F1}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(46vmax 36vmax at 100% 0%,rgba(255,154,127,.20),transparent 65%),
              radial-gradient(40vmax 34vmax at 0% 100%,rgba(255,154,127,.12),transparent 62%),
@@ -186,7 +186,7 @@ main [style*="background: #FFFFFF"][style*="border-radius"],main .card,main .tbl
 main [style*="background: #FFFFFF"][style*="border-radius: 16px"],main .card{border-radius:24px!important}
 /* Section sombre : panneau arrondi en retrait */
 #calcul{margin:0 16px;border-radius:36px;overflow:hidden;position:relative;isolation:isolate}
-#calcul::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 60% at 85% 0%,rgba(255,107,74,.28),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(42,157,143,.22),transparent 70%)}
+#calcul::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 60% at 85% 0%,rgba(255,107,74,.28),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(255,154,127,.22),transparent 70%)}
 /* Sur-titres en pastille */
 .eyebrow,main p[style*="color: #B83A1E"][style*="font-weight: 600"]{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(232,223,211,.9);box-shadow:0 6px 16px -10px rgba(20,33,61,.25);font-size:13px!important;letter-spacing:.02em}
 main [style*="text-align: center"]>.eyebrow,main [style*="text-align: center"]>p[style*="color: #B83A1E"]{align-self:center}
@@ -225,7 +225,7 @@ main [style*="text-align: center"]>.eyebrow,main [style*="text-align: center"]>p
 .nc.on{opacity:1;filter:none;transform:scale(1.02);border-color:rgba(255,107,74,.45)}
 .nc .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#FFE9E2;color:#B83A1E}
 .nc strong{display:block;font-size:15px;color:#14213D}.nc small{display:flex;align-items:center;gap:6px;font-size:13px;color:#4A5568;margin-top:2px}
-.nc small em{font-style:normal;font-weight:700;color:#2A9D8F}
+.nc small em{font-style:normal;font-weight:700;color:#B83A1E}
 @media (max-width:900px){.net{height:470px}.orb{width:150px;height:150px;left:0}.orb-lb{left:75px;top:calc(50% + 96px)}.nc{width:62%;padding:10px 12px}.nc strong{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.rv{filter:none}.rot-pill span{transition:none}}
 
