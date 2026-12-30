@@ -55,6 +55,26 @@
   status = 200
   force = true
 
+# Offre 30 minutes offertes (30 déc. 2026) : /essai depuis le site, /essai/<clé> depuis un lien privé
+[[redirects]]
+  from = "/essai/*"
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/essai30?k=:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/essai"
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/essai30"
+  status = 200
+  force = true
+
+# Offre serruriers du 31 décembre : 30 minutes + code SERRURIER appliqué (expire le 1er janvier à 12h)
+[[redirects]]
+  from = "/serrurier31/*"
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/essai30?k=:splat&promo=SERRURIER"
+  status = 200
+  force = true
+
 # Rappel en 1 clic (lien SMS / e-mail, servi par n8n)
 [[redirects]]
   from = "/r/*"
