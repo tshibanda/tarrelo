@@ -52,7 +52,7 @@
       if (!document.querySelector('script[src*="convai-widget-embed"]')) { var sc = document.createElement('script'); sc.src = 'https://unpkg.com/@elevenlabs/convai-widget-embed'; sc.async = true; document.body.appendChild(sc); }
       var cta = document.createElement('p');
       cta.setAttribute('style', 'margin:6px 0 0');
-      cta.innerHTML = '<a href="/tarifs?utm_source=demo-live" style="display:inline-block;background:#FF6B4A;color:#14213D;font-weight:800;text-decoration:none;padding:13px 20px;border-radius:12px">Le brancher sur mon numéro : 14 jours gratuits</a>';
+      cta.innerHTML = '<a href="/tarifs?utm_source=demo-live" style="display:inline-block;background:#FF6B4A;color:#14213D;font-weight:800;text-decoration:none;padding:13px 20px;border-radius:12px">Le brancher sur mon numéro : 30 minutes offertes</a>';
       box.appendChild(cta);
       try { if (window.plausible) window.plausible('demo-instantanee'); } catch (e) {}
     }

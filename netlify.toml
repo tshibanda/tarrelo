@@ -48,10 +48,10 @@
   status = 302
   force = true
 
-# « Je garde cet assistant » : session d'essai Stripe préremplie (servie par n8n)
+# « Je garde cet assistant » : 30 minutes offertes depuis le 30 déc. 2026 (avant : 14 jours, webhook tarrelo/garder)
 [[redirects]]
   from = "/g/*"
-  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/garder?k=:splat"
+  to = "https://tarrelo.app.n8n.cloud/webhook/tarrelo/essai30?k=:splat"
   status = 200
   force = true
 

@@ -120,7 +120,7 @@
   function noCalls() { return D.client.assistant_branche ? vide('Aucun appel pour le moment', 'Dès que votre assistant décrochera, chaque appel apparaîtra ici avec son résumé.') : vide('Votre assistant n’est pas encore branché', 'Terminez la <a href="#assistant">mise en route</a> (renvoi d’appel compris) : vos appels apparaîtront ici dès le premier. Une question ? Appelez le 09 78 46 63 69.'); }
   function parrainCard() {
     setTimeout(fillParrain, 0);
-    return '<div class="card"><h2>Parrainez un confrère</h2><p style="margin:0 0 12px">Pour chaque artisan qui s’abonne grâce à votre lien, <strong>votre mois suivant est offert</strong>. Votre filleul profite comme vous des 14 jours d’essai.</p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="parrain-lien" readonly value="Préparation du lien…" aria-label="Votre lien de parrainage" style="flex:1;min-width:220px;font:600 14px inherit;padding:10px 12px;border:1px solid #E8DFD3;border-radius:10px;background:#FFF8F1"><button class="b sm" data-act="parrainCopier">Copier le lien</button><a class="b ghost sm" id="parrain-sms" href="#">Envoyer par SMS</a><a class="b ghost sm" id="parrain-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></div></div>';
+    return '<div class="card"><h2>Parrainez un confrère</h2><p style="margin:0 0 12px">Pour chaque artisan qui s’abonne grâce à votre lien, <strong>votre mois suivant est offert</strong>. Votre filleul profite aussi des 30 minutes d’appels offertes.</p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="parrain-lien" readonly value="Préparation du lien…" aria-label="Votre lien de parrainage" style="flex:1;min-width:220px;font:600 14px inherit;padding:10px 12px;border:1px solid #E8DFD3;border-radius:10px;background:#FFF8F1"><button class="b sm" data-act="parrainCopier">Copier le lien</button><a class="b ghost sm" id="parrain-sms" href="#">Envoyer par SMS</a><a class="b ghost sm" id="parrain-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></div></div>';
   }
   function fillParrain() {
     var el = document.getElementById('parrain-lien'); if (!el || !(D.client || {}).email || !window.crypto || !crypto.subtle) return;
@@ -128,7 +128,7 @@
       var h = Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').slice(0, 10);
       var url = 'https://tarrelo.com/?parrain=' + h + '&utm_source=parrainage&utm_medium=referral';
       var e2 = document.getElementById('parrain-lien'); if (!e2) return; e2.value = url;
-      var txt = 'Je te conseille Tarrelo : un assistant qui décroche quand tu es sur un chantier, prend les RDV et t’envoie un récap par SMS. 14 jours gratuits : ' + url;
+      var txt = 'Je te conseille Tarrelo : un assistant qui décroche quand tu es sur un chantier, prend les RDV et t’envoie un récap par SMS. 30 minutes offertes : ' + url;
       var sm = document.getElementById('parrain-sms'); if (sm) sm.href = 'sms:?&body=' + encodeURIComponent(txt);
       var wa = document.getElementById('parrain-wa'); if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(txt);
     });

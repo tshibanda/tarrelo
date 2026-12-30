@@ -262,3 +262,18 @@ main [style*="background: #FFFFFF"][style*="border-radius"],main .card{backgroun
 .site-hd .nav-simple{flex:1;margin-left:40px}
 .site-hd .nav-simple .nl:first-child{margin-left:auto}
 .site-hd .nav-simple .btn{margin-left:auto!important}
+
+/* Offre 30 minutes offertes (30 déc. 2026) */
+.offre30{background:#14213D}
+.offre30 a{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;max-width:1120px;margin:0 auto;padding:11px 16px;color:#FFF8F1;text-decoration:none;font-size:15px;line-height:1.35;text-align:center}
+.offre30 strong{color:#fff;font-weight:800}
+.offre30 b{color:#FF9A7E;font-weight:800;white-space:nowrap}
+.offre30 a:hover b{text-decoration:underline}
+.offre30 a:focus-visible{outline:3px solid #FF6B4A;outline-offset:-3px}
+.offre30-h{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.offre30-h p{font-size:15px;line-height:1.5;color:#4A5568;max-width:480px;margin:0}
+.offre30-h p strong{color:#14213D}
+.offre30-c{width:100%;max-width:940px;background:#FFF3EC;border:1.5px solid #FFC9B8;border-radius:18px;padding:22px 26px}
+.offre30-t{font-weight:800;font-size:19px;margin:0 0 10px}
+.offre30-c ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15.5px;line-height:1.5}
+@media (max-width:640px){.offre30 span{display:none}.offre30-h .btn{width:100%}}

@@ -32,7 +32,7 @@
       + 'Demandes fréquentes : ' + m[3] + '.\nQuestions utiles à poser, une à la fois : ' + m[4] + '.\nUrgences : ' + m[5] + ' ; dans ce cas, dis que tu transmets immédiatement au professionnel.\n'
       + 'Sinon, propose un rappel ou un rendez-vous (lundi au vendredi de 8 h à 18 h, samedi matin). Recueille le nom, le numéro et l’adresse ou la commune. Termine par un court résumé et annonce qu’un récap part par SMS au professionnel.\n'
       + 'N’invente aucun prix, délai garanti ni diagnostic technique : le professionnel rappelle pour le devis. Phrases courtes (1 à 2), vouvoiement, ton chaleureux.\n'
-      + 'C’est une démonstration de 3 minutes : si l’interlocuteur demande ce qu’est Tarrelo, explique simplement que c’est l’assistant qu’il pourrait avoir pour sa propre entreprise, sur son numéro actuel, avec 14 jours d’essai gratuit sur tarrelo.com.';
+      + 'C’est une démonstration de 3 minutes : si l’interlocuteur demande ce qu’est Tarrelo, explique simplement que c’est l’assistant qu’il pourrait avoir pour sa propre entreprise, sur son numéro actuel, avec 30 minutes d’appels offertes sur tarrelo.com.';
   }
   function premier(k) { return 'Bonjour, ' + M[k][1] + ', je suis l’assistant virtuel de l’entreprise. Que puis-je faire pour vous ?'; }
 

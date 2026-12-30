@@ -3,6 +3,7 @@
   var c = null;
   try { var q = new URLSearchParams(location.search).get('parrain'); if (q && /^[a-f0-9]{10}$/.test(q)) localStorage.setItem('tl_parrain', JSON.stringify({ c: q, t: Date.now() })); var s = JSON.parse(localStorage.getItem('tl_parrain') || 'null'); if (s && Date.now() - s.t < 90 * 864e5) c = s.c; } catch (e) {}
   if (!c) return;
+  document.querySelectorAll('a[data-formule]').forEach(function (a) { try { var u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('parrain', c); a.setAttribute('href', u.pathname + u.search); } catch (e) {} });
   document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function (a) { try { var u = new URL(a.href); u.searchParams.set('client_reference_id', 'p_' + c); a.href = u.toString(); } catch (e) {} });
 })();
 
@@ -137,9 +138,6 @@
         a.setAttribute('href', x.pathname + x.search + x.hash);
       } catch (e) {}
     });
-    document.querySelectorAll('a[data-formule][href*="buy.stripe.com"]').forEach(function (a) {
-      try { var x = new URL(a.href); if (!x.searchParams.get('client_reference_id')) { x.searchParams.set('client_reference_id', 's_' + (src || 'direct') + '_' + (location.pathname.replace(/\.html$/, '').replace(/[^a-z0-9-]+/gi, '') || 'accueil') + '_' + a.getAttribute('data-formule')); a.href = x.toString(); } } catch (e) {}
-    });
   }
   window.tarreloTrack = function (n, page) { page = page || location.pathname.replace(/\.html$/, '') || '/'; send({ t: 'e', n: n, p: page }); vis(n, page); };
   document.addEventListener('click', function (e) {
@@ -147,7 +145,7 @@
     if (!a) return;
     var h = a.getAttribute('href') || '';
     if (/^tel:/.test(h)) tarreloTrack('tel');
-    else if (/buy\.stripe\.com/.test(h)) { var fo = a.getAttribute('data-formule'); tarreloTrack('paiement', fo ? (location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/accueil') + '/' + fo : ''); }
+    else if (/buy\.stripe\.com|^\/essai(\?|$)/.test(h)) { var fo = a.getAttribute('data-formule'), pl = a.getAttribute('data-place'); tarreloTrack('paiement', fo ? (location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/accueil') + (pl ? '/' + pl : '') + '/' + fo : ''); }
     else if (/^\/tarifs/.test(h) && /essai|offert|mois/i.test(a.textContent)) tarreloTrack('cta_essai');
     else if (/^\/demo/.test(h)) tarreloTrack('cta_demo');
     else if (/^\/espace-client/.test(h)) tarreloTrack('espace_client');
