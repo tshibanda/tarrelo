@@ -83,9 +83,9 @@
   send({ t: 'v', p: location.pathname.replace(/\.html$/, '') || '/', r: document.referrer, w: window.innerWidth, s: q.get('utm_source') || '' });
   // Prospect arrivé par son lien personnel : identifiant signé dans l'URL (pk), conservé de lien en lien, sans cookie ni stockage
   var pk = /^c\d+-[a-f0-9]{10}$/.test(q.get('pk') || '') ? q.get('pk') : '';
-  function vis(ev) {
+  function vis(ev, page) {
     if (!pk) return;
-    var u = 'https://tarrelo.app.n8n.cloud/webhook/tarrelo/v?pk=' + pk + '&p=' + encodeURIComponent(location.pathname.replace(/\.html$/, '') || '/') + (ev ? '&e=' + ev : '');
+    var u = 'https://tarrelo.app.n8n.cloud/webhook/tarrelo/v?pk=' + pk + '&p=' + encodeURIComponent(page || location.pathname.replace(/\.html$/, '') || '/') + (ev ? '&e=' + ev : '');
     try { fetch(u, { mode: 'no-cors', keepalive: true }); } catch (e) { new Image().src = u; }
   }
   if (pk) {
@@ -123,13 +123,31 @@
       document.body.appendChild(m);
     });
   }
-  window.tarreloTrack = function (n) { send({ t: 'e', n: n, p: location.pathname.replace(/\.html$/, '') || '/' }); vis(n); };
+  // 30 déc. 2026 : visiteur sans lien personnel → on garde la source du lien d'arrivée (utm_source ou site d'origine) de page en page, puis dans la référence Stripe
+  if (!pk) {
+    var src = q.get('utm_source') || q.get('src') || '';
+    if (!src) { try { var rh = new URL(document.referrer).hostname.replace(/^www\./, ''); if (!/(^|\.)tarrelo\.com$|stripe\.com$/.test(rh)) src = rh; } catch (e) {} }
+    src = src.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+    if (src) document.querySelectorAll('a[href]').forEach(function (a) {
+      try {
+        var h = a.getAttribute('href'); if (/^(#|tel:|mailto:|sms:)/.test(h)) return;
+        var x = new URL(h, location.href);
+        if (x.hostname.replace(/^www\./, '') !== 'tarrelo.com' || /^\/(p|a|g|r|assets)\//.test(x.pathname) || x.searchParams.get('src') || x.searchParams.get('utm_source')) return;
+        x.searchParams.set('src', src);
+        a.setAttribute('href', x.pathname + x.search + x.hash);
+      } catch (e) {}
+    });
+    document.querySelectorAll('a[data-formule][href*="buy.stripe.com"]').forEach(function (a) {
+      try { var x = new URL(a.href); if (!x.searchParams.get('client_reference_id')) { x.searchParams.set('client_reference_id', 's_' + (src || 'direct') + '_' + (location.pathname.replace(/\.html$/, '').replace(/[^a-z0-9-]+/gi, '') || 'accueil') + '_' + a.getAttribute('data-formule')); a.href = x.toString(); } } catch (e) {}
+    });
+  }
+  window.tarreloTrack = function (n, page) { page = page || location.pathname.replace(/\.html$/, '') || '/'; send({ t: 'e', n: n, p: page }); vis(n, page); };
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a');
     if (!a) return;
     var h = a.getAttribute('href') || '';
     if (/^tel:/.test(h)) tarreloTrack('tel');
-    else if (/buy\.stripe\.com/.test(h)) tarreloTrack('paiement');
+    else if (/buy\.stripe\.com/.test(h)) { var fo = a.getAttribute('data-formule'); tarreloTrack('paiement', fo ? (location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/accueil') + '/' + fo : ''); }
     else if (/^\/tarifs/.test(h) && /essai|offert|mois/i.test(a.textContent)) tarreloTrack('cta_essai');
     else if (/^\/demo/.test(h)) tarreloTrack('cta_demo');
     else if (/^\/espace-client/.test(h)) tarreloTrack('espace_client');
