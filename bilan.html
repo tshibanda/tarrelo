@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votre bilan d’essai | Tarrelo</title>
+<meta name="description" content="Ce que valent les demandes prises par votre assistant, avec vos propres chiffres.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14213D">
+<link rel="icon" href="/assets/tarrelo-vignette.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/tarrelo-vignette-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFF8F1;color:#14213D;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+main{max-width:620px;margin:0 auto;padding:28px 20px 56px}
+h1{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:32px;line-height:1.15;letter-spacing:-.7px;margin:28px 0 10px;text-wrap:balance}
+p{margin:0}
+.lead{color:#4A5568}
+.faits{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.fait{flex:1 1 140px;background:#FFFFFF;border:1px solid #E8DFD3;border-radius:14px;padding:14px 16px;font-size:15px;color:#4A5568}
+.fait b{display:block;font-size:28px;line-height:1.2;color:#14213D}
+form{background:#FFFFFF;border:1px solid #E8DFD3;border-radius:16px;padding:22px}
+label{display:block;font-weight:600;margin:0 0 6px}
+label+div{margin:0 0 18px}
+input{font:inherit;font-size:18px;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid #CFC4B5;border-radius:10px;background:#FFFFFF;color:#14213D}
+input:focus-visible,a:focus-visible{outline:3px solid #FF6B4A;outline-offset:2px}
+.res{background:#14213D;color:#FFF8F1;border-radius:16px;padding:24px 22px;margin:18px 0 0}
+.res strong{display:block;font-size:34px;line-height:1.15;color:#FF6B4A;margin:2px 0 8px;font-variant-numeric:tabular-nums}
+.res small{display:block;margin-top:10px;font-size:14px;color:#D5DAE5}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 22px;margin:20px 0 10px;border-radius:12px;background:#FF6B4A;color:#14213D;font-weight:700;text-decoration:none;text-align:center}
+.note{font-size:14px;color:#4A5568}
+.note a{color:#B83A1E;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<a href="/"><img src="/assets/tarrelo-logo-email.png" width="130" alt="Tarrelo" style="display:block;height:auto"></a>
+<h1>Combien valent les appels pris pour vous ?</h1>
+<p class="lead">Deux chiffres, les vôtres. Rien n’est enregistré.</p>
+<div class="faits" id="faits" hidden></div>
+<form id="f" novalidate>
+<label for="prix">Une intervention, chez vous, c’est combien en moyenne ?</label>
+<div><input id="prix" type="number" inputmode="numeric" min="1" max="100000" placeholder="Montant en euros"></div>
+<label for="nb" id="lnb">Combien de ces demandes sont devenues, ou peuvent devenir, des clients ?</label>
+<div style="margin:0"><input id="nb" type="number" inputmode="numeric" min="0" max="999" value="1"></div>
+</form>
+<div class="res" id="res" aria-live="polite" hidden><p>Chiffre d’affaires de ces demandes</p><strong id="tot"></strong><p id="mois"></p><small>Calculé uniquement avec vos chiffres, avant vos charges.</small></div>
+<a class="btn" id="go" href="/essai">Garder mon assistant</a>
+<p class="note">30 minutes d’appels offertes, à utiliser en 30 jours. Carte demandée, 0 € aujourd’hui, puis 69 € par mois sans engagement. Une question ? <a href="tel:+33978466369">09 78 46 63 69</a></p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), $ = function (i) { return document.getElementById(i); };
+  var n = function (k) { var v = parseInt(q.get(k), 10); return v > 0 && v < 1000 ? v : 0; };
+  var d = n('d'), faits = [[n('a'), 'appel pris', 'appels pris'], [d, 'demande de client', 'demandes de clients'], [n('u'), 'urgence', 'urgences'], [n('h'), 'le soir ou le week-end', 'le soir ou le week-end']];
+  faits.forEach(function (f) { if (!f[0]) return; var e = document.createElement('div'), b = document.createElement('b'); e.className = 'fait'; b.textContent = f[0]; e.appendChild(b); e.appendChild(document.createTextNode(f[0] > 1 ? f[2] : f[1])); $('faits').appendChild(e); $('faits').hidden = false; });
+  if (d) $('nb').max = d;
+  var k = q.get('k') || ''; if (/^c\d+-[0-9a-f]{10}$/.test(k)) $('go').href = '/g/' + k + '?src=bilan';
+  var eur = function (x) { return Math.round(x).toLocaleString('fr-FR') + ' €'; };
+  var calc = function () {
+    var p = parseFloat($('prix').value), c = parseInt($('nb').value, 10); if (d && c > d) { c = d; $('nb').value = d; }
+    var ok = p > 0 && p <= 100000 && c >= 0; $('res').hidden = !ok; if (!ok) return;
+    var t = p * c, m = Math.floor(t / 69); $('tot').textContent = eur(t);
+    $('mois').textContent = m >= 1 ? 'L’abonnement Standard coûte 69 € par mois : cela représente ' + m.toLocaleString('fr-FR') + ' mois d’abonnement.' : 'L’abonnement Standard coûte 69 € par mois : pour l’instant, ces demandes ne le couvrent pas.';
+  };
+  $('f').addEventListener('input', calc); $('f').addEventListener('submit', function (e) { e.preventDefault(); calc(); });
+})();
+</script>
+</body>
+</html>
